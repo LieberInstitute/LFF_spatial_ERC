@@ -1,6 +1,6 @@
 ## Oligo.3 carrier DEG enrichment in published oligodendrocyte programs
 ## Run from the project checkout: Rscript code/13_compile_DGE/12.6_DE_enrichment_Oligo3.R
-## Figure-derived Craig subtype markers are NOT used here.
+## Figure-derived Craig2026 subtype markers are NOT used here.
 
 #### Set up ####
 suppressPackageStartupMessages({
@@ -12,13 +12,14 @@ suppressPackageStartupMessages({
     library(org.Hs.eg.db)
     library(org.Mm.eg.db)
     library(sessioninfo)
+    library(ggrepel)
 })
 
-data_dir <- here("processed-data", "13_compile_DGE", "12.6_DE_enrichment_Oligo3")
+data_dir <- file.path("processed-data", "13_compile_DGE", "12.6_DE_enrichment_Oligo3")
 
-plot_dir <- here("plots", "13_compile_DGE", "12.6_DE_enrichment_Oligo3")
-dir.create(data_dir, recursive = TRUE, showWarnings = FALSE)
-dir.create(plot_dir, recursive = TRUE, showWarnings = FALSE)
+plot_dir <- file.path("plots", "13_compile_DGE", "12.6_DE_enrichment_Oligo3")
+dir.create(here(data_dir), recursive = TRUE, showWarnings = FALSE)
+dir.create(here(plot_dir), recursive = TRUE, showWarnings = FALSE)
 
 erc_fdr <- 0.05
 
@@ -28,11 +29,11 @@ min_support <- 3L
 
 input_files <- c(
     ERC = here("processed-data", "13_compile_DGE", "01_compile_DGE", "sn_fine", "DGE_results_carrier_sn_fine.Rds"),
-    Allan = here("external-data", "Allan2025", "mmc6.xlsx"),
-    Kenigsbuch = here("external-data", "Kenigsbuch2022", "Kenigsbuch_DOL_genes_mouse.txt"),
-    Kenigsbuch_legacy = here("external-data", "Kenigsbuch2022", "Kenigsbuch_DOL_genes.R"),
-    Jakel = here("external-data", "Jakel2019", "Jakel2019_STab4.xlsx"),
-    Craig = here("external-data", "Craig2026", "Craig2026_SuppData1.xlsx")
+    Allan2025 = here("external-data", "Allan2025", "mmc6.xlsx"),
+    Kenigsbuch2022 = here("external-data", "Kenigsbuch2022", "Kenigsbuch_DOL_genes_mouse.txt"),
+    Kenigsbuch2022_legacy = here("external-data", "Kenigsbuch2022", "Kenigsbuch_DOL_genes.R"),
+    Jakel2019 = here("external-data", "Jakel2019", "Jakel2019_STab4.xlsx"),
+    Craig2026 = here("external-data", "Craig2026", "Craig2026_SuppData1.xlsx")
 )
 
 stopifnot(all(file.exists(input_files)))
@@ -42,7 +43,7 @@ write_csv(
         input = names(input_files), path = unname(input_files),
         md5 = unname(tools::md5sum(input_files))
     ),
-    file.path(data_dir, "input_manifest.csv"),
+    here(data_dir, "input_manifest.csv"),
     na = ""
 )
 
@@ -108,10 +109,10 @@ resolve_human <- function(symbols) {
 #### Consistent mouse -> human orthology for BOTH mouse signatures ####
 
 mouse_sets <- bind_rows(
-    read_xlsx(input_files[["Allan"]], sheet = "Sox6 cluster genes", skip = 1) |>
-        transmute(ID = "Allan_SOX6", mouse_symbol = Gene),
-    read_tsv(input_files[["Kenigsbuch"]], show_col_types = FALSE) |>
-        transmute(ID = "Kenigsbuch_DOL", mouse_symbol = Genes)
+    read_xlsx(input_files[["Allan2025"]], sheet = "Sox6 cluster genes", skip = 1) |>
+        transmute(ID = "Allan2025_SOX6", mouse_symbol = Gene),
+    read_tsv(input_files[["Kenigsbuch2022"]], show_col_types = FALSE) |>
+        transmute(ID = "Kenigsbuch2022_DOL", mouse_symbol = Genes)
 ) |>
     filter(!is.na(mouse_symbol)) |>
     distinct()
@@ -161,7 +162,7 @@ if (length(valid_mouse)) {
         ungroup()
     write_csv(
         alias_mouse,
-        file.path(data_dir, "mouse_alias_candidates.csv"),
+        here(data_dir, "mouse_alias_candidates.csv"),
         na = ""
     )
 
@@ -183,7 +184,7 @@ if (length(valid_mouse)) {
 
 write_csv(
     mouse_lookup,
-    file.path(data_dir, "mouse_input_identifier_audit.csv"),
+    here(data_dir, "mouse_input_identifier_audit.csv"),
     na = ""
 )
 
@@ -229,12 +230,12 @@ pairs <- pairs |>
         tested_in_ERC = gene_id %in% erc$gene_id
     )
 
-saveRDS(pairs, file.path(data_dir, "HCOP_mapping_snapshot.rds"))
+saveRDS(pairs, here(data_dir, "HCOP_mapping_snapshot.rds"))
 
 write_csv(
     pairs |>
         filter(tested_in_ERC),
-    file.path(data_dir, "mouse_comparable_background_candidates.csv"),
+    here(data_dir, "mouse_comparable_background_candidates.csv"),
     na = ""
 )
 
@@ -250,20 +251,20 @@ mapping_audit <- mouse_sets |>
 
 write_csv(
     mapping_audit,
-    file.path(data_dir, "mouse_to_human_all_candidates.csv"),
+    here(data_dir, "mouse_to_human_all_candidates.csv"),
     na = ""
 )
 walk(unique(mouse_sets$ID), function(id) {
     write_csv(
         mapping_audit |>
             filter(ID == id),
-        file.path(data_dir, paste0(id, "_mapping_audit.csv")),
+        here(data_dir, paste0(id, "_mapping_audit.csv")),
         na = ""
     )
     write_csv(
         mapping_audit |>
             filter(ID == id, accepted),
-        file.path(data_dir, paste0(id, "_human_matches.csv")),
+        here(data_dir, paste0(id, "_human_matches.csv")),
         na = ""
     )
 })
@@ -276,12 +277,12 @@ mouse_universe <- pairs |>
 stopifnot(length(mouse_universe) > 0)
 
 legacy <- new.env()
-sys.source(input_files[["Kenigsbuch_legacy"]], envir = legacy)
+sys.source(input_files[["Kenigsbuch2022_legacy"]], envir = legacy)
 
 legacy_symbols <- legacy$DOL_human_single_candidate
 
 new_symbols <- mapping_audit |>
-    filter(ID == "Kenigsbuch_DOL", accepted) |>
+    filter(ID == "Kenigsbuch2022_DOL", accepted) |>
     pull(human_symbol)
 
 write_csv(
@@ -290,11 +291,11 @@ write_csv(
             in_legacy_list = human_symbol %in% legacy_symbols,
             in_current_mapping = human_symbol %in% new_symbols
         ),
-    file.path(data_dir, "Kenigsbuch_legacy_mapping_comparison.csv"),
+    here(data_dir, "Kenigsbuch2022_legacy_mapping_comparison.csv"),
     na = ""
 )
 
-#### Craig direction audit ####
+#### Craig2026 direction audit ####
 ## Fig 2c: more negative cognitive slopes mean more severe decline.
 ## Fig 2g/h: negative logFC = severe-up; positive logFC = mild-up (severe-down).
 ## IPA sheets independently define activated as increased in mild decline.
@@ -302,7 +303,7 @@ write_csv(
 ## place it on the mild-up side. Follow the numerical table and figure, record it.
 
 craig <- map_dfr(c(4, 5), function(k) {
-    read_xlsx(input_files[["Craig"]], sheet = paste0("Oligo", k, "_mild_vs_severe_decline")) |>
+    read_xlsx(input_files[["Craig2026"]], sheet = paste0("Oligo", k, "_mild_vs_severe_decline")) |>
         filter(!is.na(gene_symbol)) |>
         mutate(craig_cluster = paste0("Oligo", k))
 })
@@ -327,7 +328,7 @@ stopifnot(all(direction_audit$sign_verified), all(craig$coef == "Sg"))
 
 write_csv(
     direction_audit,
-    file.path(data_dir, "Craig_contrast_direction_audit.csv"),
+    here(data_dir, "Craig2026_contrast_direction_audit.csv"),
     na = ""
 )
 
@@ -339,19 +340,19 @@ write_csv(
             n_FDR10 = sum(adj.P.Val < .10), n_FDR05 = sum(adj.P.Val < .05),
             .groups = "drop"
         ),
-    file.path(data_dir, "Craig_supplied_table_summary.csv"),
+    here(data_dir, "Craig2026_supplied_table_summary.csv"),
     na = ""
 )
 
 #### Gene-set membership and human symbol audit ####
 
-jakel <- read_xlsx(input_files[["Jakel"]], sheet = "imOLGs")
+jakel <- read_xlsx(input_files[["Jakel2019"]], sheet = "imOLGs")
 
 human_audit <- resolve_human(c(jakel$gene, craig$gene_symbol))
 
 write_csv(
     human_audit,
-    file.path(data_dir, "human_symbol_mapping_audit.csv"),
+    here(data_dir, "human_symbol_mapping_audit.csv"),
     na = ""
 )
 
@@ -363,14 +364,14 @@ human_ids <- function(g) {
 }
 
 base_sets <- list(
-    Jakel_imOLG = human_ids(jakel$gene),
-    Allan_SOX6 = mapping_audit |>
-        filter(ID == "Allan_SOX6", accepted) |>
+    Jakel2019_imOLG = human_ids(jakel$gene),
+    Allan2025_SOX6 = mapping_audit |>
+        filter(ID == "Allan2025_SOX6", accepted) |>
         pull(gene_id) |>
         unique() |>
         na.omit(),
-    Kenigsbuch_DOL = mapping_audit |>
-        filter(ID == "Kenigsbuch_DOL", accepted) |>
+    Kenigsbuch2022_DOL = mapping_audit |>
+        filter(ID == "Kenigsbuch2022_DOL", accepted) |>
         pull(gene_id) |>
         unique() |>
         na.omit()
@@ -385,20 +386,20 @@ make_sets <- function(craig_fdr) {
                     craig_cluster == k, adj.P.Val < craig_fdr,
                     abs(logFC) > 1, if (direction == "severe_up") logFC < 0 else logFC > 0
                 )
-            sets[[paste("Craig", k, direction, sep = "_")]] <- human_ids(g$gene_symbol)
+            sets[[paste("Craig2026", k, direction, sep = "_")]] <- human_ids(g$gene_symbol)
         }
     }
     sets
 }
 
 labels <- c(
-    Jakel_imOLG = "Jakel2019: immune oligodendrocytes",
-    Allan_SOX6 = "Allan2025: SOX6 cluster genes", 
-    Kenigsbuch_DOL = "Kenigsbuch2022: disease-associated OL",
-    Craig_Oligo4_severe_up = "Craig2026 Oligo4: higher in severe decline",
-    Craig_Oligo4_severe_down = "Craig2026 Oligo4: lower in severe decline",
-    Craig_Oligo5_severe_up = "Craig2026 Oligo5: higher in severe decline",
-    Craig_Oligo5_severe_down = "Craig2026 Oligo5: lower in severe decline"
+    Jakel2019_imOLG = "Jakel2019: immune oligodendrocytes",
+    Allan2025_SOX6 = "Allan2025: SOX6 cluster genes",
+    Kenigsbuch2022_DOL = "Kenigsbuch2022: disease-associated OL",
+    Craig2026_Oligo4_severe_up = "Craig2026 Oligo4: higher in severe decline",
+    Craig2026_Oligo4_severe_down = "Craig2026 Oligo4: lower in severe decline",
+    Craig2026_Oligo5_severe_up = "Craig2026 Oligo5: higher in severe decline",
+    Craig2026_Oligo5_severe_down = "Craig2026 Oligo5: lower in severe decline"
 )
 
 primary_sets <- make_sets(.10)
@@ -409,7 +410,7 @@ members <- imap_dfr(primary_sets, ~ tibble(ID = .y, gene_id = .x)) |>
 
 write_csv(
     members,
-    file.path(data_dir, "human_gene_set_membership.csv"),
+    here(data_dir, "human_gene_set_membership.csv"),
     na = ""
 )
 
@@ -423,7 +424,7 @@ write_csv(
             ERC_tested_human_genes = n_distinct(gene_id[accepted & !is.na(tested_in_ERC) & tested_in_ERC], na.rm = TRUE),
             .groups = "drop"
         ),
-    file.path(data_dir, "mouse_mapping_coverage.csv"),
+    here(data_dir, "mouse_mapping_coverage.csv"),
     na = ""
 )
 
@@ -431,12 +432,12 @@ write_csv(
 source(here("code", "13_compile_DGE", "DE_gene_set_enrichment.R"))
 
 ## Primary background: all ERC-tested genes for human sets; ERC-tested genes
-## with accepted orthologs for mouse sets. Craig complete tested universes are
+## with accepted orthologs for mouse sets. Craig2026 complete tested universes are
 ## unavailable: this is ORA of published lists, NOT a joint-DE replication test.
 
 run_enrichment <- function(sets, background_mode = "species_eligible") {
     result <- imap_dfr(sets, function(ids, id) {
-        use_mouse <- id %in% c("Allan_SOX6", "Kenigsbuch_DOL") && background_mode == "species_eligible"
+        use_mouse <- id %in% c("Allan2025_SOX6", "Kenigsbuch2022_DOL") && background_mode == "species_eligible"
 
         d <- if (use_mouse) filter(erc, gene_id %in% mouse_universe) else erc
 
@@ -481,45 +482,9 @@ stopifnot(nrow(primary) == 14, all(primary$overlap <= primary$SetSize))
 
 write_csv(
     primary,
-    file.path(data_dir, "Oligo3_core_enrichment.csv"),
-    na = ""
+    here(data_dir, "ERC_Oligo3_core_enrichment.csv")
 )
 
-write_csv(
-    primary |>
-        filter(test == "E4_up") |>
-        dplyr::select(ID, label, SetSize, universe_n, universe),
-    file.path(data_dir, "gene_set_coverage.csv"),
-    na = ""
-)
-
-write_csv(
-    run_enrichment(make_sets(.05)),
-    file.path(data_dir, "Oligo3_Craig_FDR05_sensitivity.csv"),
-    na = ""
-)
-
-write_csv(
-    run_enrichment(primary_sets, "all_ERC_tested"),
-    file.path(data_dir, "Oligo3_full_background_sensitivity.csv"),
-    na = ""
-)
-
-write_csv(
-    erc |>
-        mutate(mouse_ortholog_eligible = gene_id %in% mouse_universe),
-    file.path(data_dir, "ERC_Oligo3_tested_universe.csv"),
-    na = ""
-)
-
-write_csv(
-    members |>
-        inner_join(erc, by = c("gene_id", "gene_name")) |>
-        filter(fdr < erc_fdr) |>
-        mutate(ERC_direction = if_else(logFC > 0, "E4_up", "E4_down")),
-    file.path(data_dir, "Oligo3_overlap_gene_statistics.csv"),
-    na = ""
-)
 
 #### Main figure ####
 ## Color is log2 OR, area is overlap count, black outline indicates BH FDR < .05.
@@ -554,7 +519,7 @@ p <- ggplot(plot_data, aes(test, row_label)) +
         x = NULL, y = NULL, title = "Oligo.3 APOE-associated gene-set enrichment",
         subtitle = "E4 versus E2 carrier DEGs; n = signature genes tested in ERC",
         caption = paste("One-sided Fisher tests; BH correction across 14 tests. × = zero overlap.",
-            "Craig signatures: source FDR < 0.10 and |coefficient| > 1; signs verified against Fig. 2.",
+            "Craig2026 signatures: source FDR < 0.10 and |coefficient| > 1; signs verified against Fig. 2.",
             "Mouse sets use the ortholog-eligible ERC background; human sets use all tested ERC genes.",
             sep = "\n"
         )
@@ -566,21 +531,45 @@ p <- ggplot(plot_data, aes(test, row_label)) +
         axis.text.y = element_text(colour = "black"), legend.position = "right"
     )
 
-ggsave(file.path(plot_dir, "Oligo3_core_enrichment.pdf"), p, width = 11, height = 6.5)
+ggsave(here(plot_dir, "Oligo3_core_enrichment.pdf"), p, width = 11, height = 6.5)
 
-ggsave(file.path(plot_dir, "Oligo3_core_enrichment.png"), p, width = 11, height = 6.5, dpi = 300)
+ggsave(here(plot_dir, "Oligo3_core_enrichment.png"), p, width = 11, height = 6.5, dpi = 300)
+
+#### Oligo.3 volcano plot for each tested gene set ####
+source(here("code", "utils", "custom_volcano.R"))
+
+## custom_volcano expects vlmf_* column names; map the ERC statistics onto them.
+oligo3_volcano_data <- erc |>
+    mutate(cluster = "Oligo.3", vlmf_logFC = logFC, vlmf_P.Value = p, vlmf_adj.P.Val = fdr)
+
+walk(unique(members$ID), function(set_id) {
+    set_genes <- members |>
+        filter(ID == set_id) |>
+        pull(gene_name)
+
+    vol_set <- custom_volcano(oligo3_volcano_data |> filter(gene_name %in% set_genes),
+        clus = "Oligo.3", FDR_cut = erc_fdr, save = FALSE, text = TRUE
+    ) +
+        geom_point(size = 1) +
+        labs(subtitle = unname(labels[set_id]))
+
+    ggsave(vol_set,
+        filename = here(plot_dir, sprintf("Volcano_Oligo3_%s.png", set_id)),
+        height = 3, width = 4.5
+    )
+})
 
 #### Provenance and reproducibility ####
 
 writeLines(c(
     "Primary: seven signatures x two ERC directions; BH correction across all 14 tests.",
     "ERC carrier contrast: mean(E3/E4,E4/E4) minus mean(E2/E2,E2/E3); DEG FDR < 0.05.",
-    "Jäkel uses all supplied imOLG markers; human symbols are mapped without choosing by DEG status.",
-    "Craig primary: supplied adj.P.Val < 0.10, abs(logFC)>1. Negative=severe-up; positive=severe-down.",
+    "Jakel2019 uses all supplied imOLG markers; human symbols are mapped without choosing by DEG status.",
+    "Craig2026 primary: supplied adj.P.Val < 0.10, abs(logFC)>1. Negative=severe-up; positive=severe-down.",
     "Direction source: https://www.nature.com/articles/s41591-026-04608-y/figures/2, panels c,g,h; IPA sheet notes.",
     "MND1 prose conflicts with positive coefficient and mild-up position in Fig 2g. Numerical table/figure used.",
-    "Craig coefficients reflect cognitive slope, not a simple binary severe-vs-mild fold change.",
-    "Craig files contain filtered lists, not complete tested universes or subtype-marker statistics.",
+    "Craig2026 coefficients reflect cognitive slope, not a simple binary severe-vs-mild fold change.",
+    "Craig2026 files contain filtered lists, not complete tested universes or subtype-marker statistics.",
     paste0(
         "Mapping: babelgene ", packageVersion("babelgene"), " bundled HCOP; support >= ", min_support,
         "; unique reciprocal highest-support partners. Ambiguous/lower-support pairs excluded."
@@ -589,13 +578,21 @@ writeLines(c(
     "Older mouse symbols absent from HCOP are resolved via unambiguous org.Mm.eg.db alias-to-Entrez mappings.",
     "Mapping docs: https://igordot.github.io/babelgene/reference/orthologs.html",
     "Mouse background: ERC-tested genes with an accepted reciprocal match; human background: all ERC-tested genes.",
-    "Sensitivities: Craig source FDR < 0.05; all-ERC background for mouse sets. Each has its own 14-test BH family.",
+    "Sensitivities: Craig2026 source FDR < 0.05; all-ERC background for mouse sets. Each has its own 14-test BH family.",
     "Small signatures have limited power. Gene correlation/expression-related selection can affect Fisher enrichment.",
     "These are descriptive cross-study program overlaps, not causal validation or subtype equivalence.",
     "One-sided Fisher enrichment uses the shared DE_gene_set_enrichment helper; BH correction is applied here.",
     "All source files are read-only; input hashes and mapping candidates are exported."
-), file.path(data_dir, "analysis_notes.txt"))
-capture.output(sessioninfo::session_info(), file = file.path(data_dir, "sessionInfo.txt"))
+), here(data_dir, "analysis_notes.txt"))
 
 print(primary |>
     dplyr::select(ID, test, NumSig, SetSize, OR, Pval, FDR))
+
+
+## Reproducibility information
+print("Reproducibility information:")
+Sys.time()
+proc.time()
+options(width = 120)
+session_info()
+
