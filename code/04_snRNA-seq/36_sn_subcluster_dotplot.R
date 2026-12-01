@@ -732,20 +732,6 @@ Astro_explore_genes |> filter()
 # table(rowData(sce)$astro_marker)
 
 
-test <- sce[, sce$cell_type_broad == "Astro"]|> 
-    scDotPlot(features = Astro_explore_genes|> filter(contamination_risk == "none") |> pull(gene),
-                  group = "cell_type_anno",
-                  groupAnno = "cell_type_anno",
-                  featureAnno = "astro_marker",
-                  scale = TRUE,
-                  annoColors = list("cell_type_anno" = cell_type_colors$anno),
-                  clusterRows = TRUE,
-                  groupLegends = FALSE
-)
-
-p_build <- ggplot_build(test)
-
-
 dotplot_Astro_explore_none <- sce[, sce$cell_type_broad == "Astro"]|>
     scDotPlot(features = Astro_explore_genes|> filter(contamination_risk == "none") |> pull(gene),
               group = "cell_type_anno",
