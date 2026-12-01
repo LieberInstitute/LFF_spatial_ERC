@@ -493,18 +493,18 @@ write_csv(
 
 plot_data <- primary |>
     mutate(
-        row_label = paste0(label, " (n=", SetSize, ")"),
-        row_label = factor(row_label, levels = rev(unique(paste0(label, " (n=", SetSize, ")")))),
-        test = factor(test, levels = c("E4_up", "E4_down")),
+        row_label = gsub(": ", "\n", paste0(label, " (n=", SetSize, ")")),
+        row_label = fct_inorder(row_label),
+        test = factor(test, levels = c("E4_down", "E4_up")),
         log2_OR_display = pmax(-3, pmin(3, log2(OR))), significant = FDR < .05
     )
 
-p <- ggplot(plot_data, aes(test, row_label)) +
+enrichment_plot <- ggplot(plot_data, aes(test, row_label)) +
     geom_point(
         data = filter(plot_data, NumSig > 0),
         aes(size = NumSig, fill = log2_OR_display, colour = significant), shape = 21, stroke = 1
     ) +
-    geom_point(data = filter(plot_data, NumSig == 0), shape = 4, size = 3, colour = "grey55") +
+    # geom_point(data = filter(plot_data, NumSig == 0), shape = 4, size = 3, colour = "grey55") +
     scale_fill_gradient2(
         low = "#3565A3", mid = "#F5F5F5", high = "#B33D3D", midpoint = 0,
         limits = c(-3, 3), name = "log2 odds ratio\n(clipped at ±3)"
@@ -514,26 +514,39 @@ p <- ggplot(plot_data, aes(test, row_label)) +
         breaks = c(TRUE, FALSE), labels = c("FDR < 0.05", "Not significant"), name = NULL
     ) +
     scale_size_area(max_size = 12, name = "Overlapping DEGs") +
-    scale_x_discrete(labels = c(E4_up = "Higher in E4", E4_down = "Lower in E4"), expand = expansion(add = .6)) +
-    labs(
-        x = NULL, y = NULL, title = "Oligo.3 APOE-associated gene-set enrichment",
-        subtitle = "E4 versus E2 carrier DEGs; n = signature genes tested in ERC",
-        caption = paste("One-sided Fisher tests; BH correction across 14 tests. × = zero overlap.",
-            "Craig2026 signatures: source FDR < 0.10 and |coefficient| > 1; signs verified against Fig. 2.",
-            "Mouse sets use the ortholog-eligible ERC background; human sets use all tested ERC genes.",
-            sep = "\n"
-        )
-    ) +
-    theme_bw(base_size = 11) +
-    theme(
-        panel.grid.minor = element_blank(),
-        panel.grid.major = element_line(colour = "grey93"), plot.caption = element_text(hjust = 0, size = 8),
-        axis.text.y = element_text(colour = "black"), legend.position = "right"
-    )
+    scale_x_discrete(labels = c(E4_up = "Up in E4", E4_down = "Down in E4"), expand = expansion(add = .6)) +
+    theme_bw() +
+    labs( x = NULL, y = NULL)
 
-ggsave(here(plot_dir, "Oligo3_core_enrichment.pdf"), p, width = 11, height = 6.5)
+# + labs(caption = paste("× = zero overlap"))
+ggsave(enrichment_plot,
+       filename = here(plot_dir, "Oligo3_core_enrichment.png"),
+       width = 6, height = 4, dpi = 300)
 
-ggsave(here(plot_dir, "Oligo3_core_enrichment.png"), p, width = 11, height = 6.5, dpi = 300)
+ggsave(enrichment_plot,
+       filename = here(plot_dir, "Oligo3_core_enrichment.pdf"),
+       width = 6, height = 4.5)
+
+# enrichment_plot_details <- enrichment_plot +
+#     labs(
+#         x = NULL, y = NULL, title = "Oligo.3 APOE-associated gene-set enrichment",
+#         subtitle = "E4 versus E2 carrier DEGs; n = signature genes tested in ERC",
+#         caption = paste("One-sided Fisher tests; BH correction across 14 tests. × = zero overlap.",
+#             "Craig2026 signatures: source FDR < 0.10 and |coefficient| > 1; signs verified against Fig. 2.",
+#             "Mouse sets use the ortholog-eligible ERC background; human sets use all tested ERC genes.",
+#             sep = "\n"
+#         )
+#     ) +
+#     theme_bw(base_size = 11) +
+#     theme(
+#         panel.grid.minor = element_blank(),
+#         panel.grid.major = element_line(colour = "grey93"), plot.caption = element_text(hjust = 0, size = 8),
+#         axis.text.y = element_text(colour = "black"), legend.position = "right"
+#     )
+# 
+# ggsave(here(plot_dir, "Oligo3_core_enrichment.pdf"), enrichment_plot_details, width = 11, height = 6.5)
+# 
+# ggsave(here(plot_dir, "Oligo3_core_enrichment.png"), enrichment_plot_details, width = 11, height = 6.5, dpi = 300)
 
 #### Oligo.3 volcano plot for each tested gene set ####
 source(here("code", "utils", "custom_volcano.R"))

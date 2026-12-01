@@ -1,0 +1,18 @@
+Primary: seven signatures x two ERC directions; BH correction across all 14 tests.
+ERC carrier contrast: mean(E3/E4,E4/E4) minus mean(E2/E2,E2/E3); DEG FDR < 0.05.
+Jakel2019 uses all supplied imOLG markers; human symbols are mapped without choosing by DEG status.
+Craig2026 primary: supplied adj.P.Val < 0.10, abs(logFC)>1. Negative=severe-up; positive=severe-down.
+Direction source: https://www.nature.com/articles/s41591-026-04608-y/figures/2, panels c,g,h; IPA sheet notes.
+MND1 prose conflicts with positive coefficient and mild-up position in Fig 2g. Numerical table/figure used.
+Craig2026 coefficients reflect cognitive slope, not a simple binary severe-vs-mild fold change.
+Craig2026 files contain filtered lists, not complete tested universes or subtype-marker statistics.
+Mapping: babelgene 22.9 bundled HCOP; support >= 3; unique reciprocal highest-support partners. Ambiguous/lower-support pairs excluded.
+This is a reciprocal-best mapping policy, not certified Ensembl one-to-one orthology.
+Older mouse symbols absent from HCOP are resolved via unambiguous org.Mm.eg.db alias-to-Entrez mappings.
+Mapping docs: https://igordot.github.io/babelgene/reference/orthologs.html
+Mouse background: ERC-tested genes with an accepted reciprocal match; human background: all ERC-tested genes.
+Sensitivities: Craig2026 source FDR < 0.05; all-ERC background for mouse sets. Each has its own 14-test BH family.
+Small signatures have limited power. Gene correlation/expression-related selection can affect Fisher enrichment.
+These are descriptive cross-study program overlaps, not causal validation or subtype equivalence.
+One-sided Fisher enrichment uses the shared DE_gene_set_enrichment helper; BH correction is applied here.
+All source files are read-only; input hashes and mapping candidates are exported.
