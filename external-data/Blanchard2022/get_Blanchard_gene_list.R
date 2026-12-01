@@ -4,12 +4,17 @@ Blanchard_gene_list <- list(Blanchard_Fig2c = c("DHCR24", "LPCAT3", "SCP2", "PRK
 
 blanchard_gene_annotations <- map(Blanchard_gene_list, ~tibble(gene_name = .x, anno = ""))
 
-walk2(blanchard_gene_annotations, names(blanchard_gene_annotations), ~write_csv(.x, paste0(.y, "_gene_anno.csv")))
+anno_dir <- here("external-data", "Blanchard2022")
+## Hand-edited anno column is kept: files are only created when missing.
+walk2(blanchard_gene_annotations, names(blanchard_gene_annotations), function(anno_tbl, fig_id) {
+    anno_path <- file.path(anno_dir, paste0(fig_id, "_gene_anno.csv"))
+    if (!file.exists(anno_path)) write_csv(anno_tbl, anno_path)
+})
 
 save(Blanchard_gene_list, file = here("external-data", "Blanchard2022","Blanchard_gene_list.Rdata"))
 
 ## combine w/ Wilcoxon test stats
-Blanchard_gene_annotaions <- map_dfr(list.files(pattern = "Fig"), read_csv) |> unique()
+Blanchard_gene_annotaions <- map_dfr(list.files(anno_dir, pattern = "_gene_anno\\.csv$", full.names = TRUE), read_csv) |> unique()
 
 # Supplementary Table S13. Differentially expressed genes in post-mortem oligodendrocytes computed by Wilcoxon
 
@@ -29,15 +34,6 @@ Blanchard_gene_anno_stats <- Blanchard_gene_annotaions |>
                                            padj < 0.05 ~"*",
                                            TRUE~""))
 
-write_csv(Blanchard_gene_anno_stats, file = "Blanchard_gene_anno_stats.csv")
 
 Blanchard_gene_anno_stats |> count(p.signif)
 
-Blanchard_stats_col <- Blanchard_gene_anno_stats |>
-    ggplot(aes(y = gene_name, x = logFC, fill = anno)) +
-    geom_col() +
-    facet_grid(anno~grp2, scales = "free", space = "free") +
-    # geom_text(aes(label = p.signif)) +
-    theme_bw()
-
-ggsave(Blanchard_stats_col, filename = "Blanchard_stats_col.png")
