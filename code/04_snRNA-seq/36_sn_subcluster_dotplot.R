@@ -139,7 +139,7 @@ enrichment_stats_top <- read.csv(here("processed-data", "04_snRNA-seq", "31_sn_s
 non_unique <- enrichment_stats_top |> count(ensembl) |> filter(n != 1) |> pull(ensembl)
 
 enrichment_stats_top |> filter(ensembl %in% non_unique) |> count(cell_type_anno)
-enrichment_stats_top |> filter(cell_type_anno == "Oligo.03")
+enrichment_stats_top |> filter(cell_type_anno == "Oligo.3")
 
 enrichment_stats_top_unique <- enrichment_stats_top |> filter(!ensembl %in% non_unique)
 
@@ -198,7 +198,7 @@ ggsave(dotplot_MeanRatio_genes, filename = here(plot_dir, "sn_cell_type_anno_dot
 #### Oligo Enrich genes ####
 
 dotplot_Enrich_genes_Oligo.3 <- sce |>
-    scDotPlot(features = enrichment_stats_top |> filter(cell_type_anno == "Oligo.03") |> pull(ensembl),
+    scDotPlot(features = enrichment_stats_top |> filter(cell_type_anno == "Oligo.3") |> pull(ensembl),
               group = "cell_type_anno",
               groupAnno = "cell_type_anno",
               featureAnno = "GlobalEnrich",
@@ -214,8 +214,10 @@ ggsave(dotplot_Enrich_genes_Oligo.3, filename = here(plot_dir, "sn_cell_type_ann
 
 
 #### MeanRatio dot plots ####
+top_MeanRatio_genes <- read_csv(here("processed-data", "04_snRNA-seq", "35_sn_subcluster_marker_modeling", "Oligo", "subtype_MeanRatio_top10_Oligo.csv"))
+
 rowData(sce)$Marker <- NULL
-rowData(sce)$Marker <- top_MeanRatio_genes$cellType.target[match(rownames(sce), enrichment_stats_top$ensembl)] 
+rowData(sce)$Marker <- top_MeanRatio_genes$cellType.target[match(rownames(sce), top_MeanRatio_genes$gene)] 
 table(rowData(sce)$Marker)
 
 dotplot_subtype_MeanRatio <- sce |>
@@ -405,7 +407,7 @@ rowData(sce)$oligo_enrich_marker <- NULL
 rowData(sce)$oligo_enrich_marker <- oligo_enrichment_genes$test[match(rownames(sce), oligo_enrichment_genes$gene)] 
 table(rowData(sce)$oligo_enrich_marker)
 
-dotplot_OligoOPC5_enrichment <- sce[, sce$cell_type_broad == "Oligo" | sce$cell_type_broad == "OPC.5"]  |>
+dotplot_OligoOPC5_enrichment <- sce[, sce$cell_type_broad == "Oligo" | sce$cell_type_anno == "OPC.5"]  |>
     scDotPlot(features = oligo_enrichment_genes$gene,
               group = "cell_type_anno",
               groupAnno = "cell_type_anno",
@@ -490,7 +492,7 @@ map2(Blanchard_gene_list, names(Blanchard_gene_list), ~plot_OligoOPC_dotplot(.x,
 lit_markers |> filter(cell_type_broad == "Inhib")
 
 dotplot_Inhib_logCounts <- sce[, sce$cell_type_broad == "Inhib"]|>
-    scDotPlot(features = c(unique(lit_markers |> dplyr::filter(cell_type_broad == "Inhib") |> pull(gene_name)), "PAX6"),
+    scDotPlot(features = c(unique(lit_markers |> dplyr::filter(cell_type_broad == "Inhib") |> pull(gene_name)), "PAX6", "HTR3A"),
               group = "cell_type_anno",
               groupAnno = "cell_type_anno",
               # featureAnno = "LitMarker",
@@ -504,7 +506,7 @@ ggsave(dotplot_Inhib_logCounts, filename = here(plot_dir, "sn_cell_type_anno_dot
 ggsave(dotplot_Inhib_logCounts, filename = here(plot_dir, "sn_cell_type_anno_dotplot_Inhib_logCounts.png"), height = 5, width = 5)
 
 dotplot_Inhib <- sce[, sce$cell_type_broad == "Inhib"]|>
-    scDotPlot(features = c(unique(lit_markers |> dplyr::filter(cell_type_broad == "Inhib") |> pull(gene_name)), "PAX6"),
+    scDotPlot(features = c(unique(lit_markers |> dplyr::filter(cell_type_broad == "Inhib") |> pull(gene_name)), "PAX6", "HTR3A"),
               group = "cell_type_anno",
               groupAnno = "cell_type_anno",
               # featureAnno = "LitMarker",
@@ -699,7 +701,7 @@ ggsave(dotplot_Astro_disease, filename = here(plot_dir, "sn_cell_type_anno_dotpl
 
 Astro_explore_genes <- read_csv(here(data_dir, "astrocyte_marker_genes_claude.csv")) |>
     select(-ERC_specific_notes) |>
-    filter(!gene %in% rownames(sce))
+    filter(gene %in% rownames(sce))
 
 Astro_explore_genes |> filter(gene %in% Astro_lit_markers)
 
