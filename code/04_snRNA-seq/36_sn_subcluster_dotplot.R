@@ -95,10 +95,10 @@ dotplot_AD_risk_logCounts <- sce |>
     )
 
 ggsave(dotplot_AD_risk_logCounts, filename = here(plot_dir, "sn_cell_type_anno_dotplot_AD_risk_logCounts.pdf"), height = 7)
-#### lit marker dot plot ####
-message(Sys.time(), " - Section: lit marker dot plot")
+ggsave(dotplot_AD_risk_logCounts, filename = here(plot_dir, "sn_cell_type_anno_dotplot_AD_risk_logCounts.png"), height = 7)
 
 #### lit marker dot plot ####
+message(Sys.time(), " - Section: lit marker dot plot")
 
 lit_markers <- read_csv(here("processed-data","04_snRNA-seq", "00_lit_marker_genes", "lit_marker_summary.csv")) |>
     mutate(cell_type_broad = factor(gsub("Endo", "Vasc", cell_type_broad), 
@@ -135,10 +135,10 @@ dotplot_lit_genes <- sce |>
 
 ggsave(dotplot_lit_genes, filename = here(plot_dir, "sn_cell_type_anno_dotplot_lit_genes.pdf"), height = 10, width = 12)
 ggsave(dotplot_lit_genes, filename = here(plot_dir, "sn_cell_type_anno_dotplot_lit_genes.png"), height = 10, width = 12)
-#### Global Enrichment Dot plot ####
-message(Sys.time(), " - Section: Global Enrichment dot plot")
+
 
 #### Global Enrichment Dot plot ####
+message(Sys.time(), " - Section: Global Enrichment dot plot")
 enrichment_stats_top <- read.csv(here("processed-data", "04_snRNA-seq", "31_sn_subcluster_heatmap", "sce_subcluster_enrichment_top5.csv")) |> filter(top == 1)
 
 non_unique <- enrichment_stats_top |> count(ensembl) |> filter(n != 1) |> pull(ensembl)
@@ -167,10 +167,10 @@ dotplot_Enrich_genes <- sce |>
 
 ggsave(dotplot_Enrich_genes, filename = here(plot_dir, "sn_cell_type_anno_dotplot_Enrich_genes.pdf"), height = 14, width = 10)
 ggsave(dotplot_Enrich_genes, filename = here(plot_dir, "sn_cell_type_anno_dotplot_Enrich_genes.png"), height = 14, width = 10)
-#### Mean Ratio Dot plot ####
-message(Sys.time(), " - Section: Mean Ratio dot plot")
+
 
 #### Mean Ratio Dot plot ####
+message(Sys.time(), " - Section: Mean Ratio dot plot")
 
 load(here("processed-data", "04_snRNA-seq", "34_sn_subcluster_MeanRatio","marker_stats_MeanRatio_cell_type_anno.Rdata"), verbose = TRUE)
 
@@ -199,10 +199,10 @@ dotplot_MeanRatio_genes <- sce |>
 
 ggsave(dotplot_MeanRatio_genes, filename = here(plot_dir, "sn_cell_type_anno_dotplot_MeanRatio_genes.pdf"), height = 14, width = 10)
 ggsave(dotplot_MeanRatio_genes, filename = here(plot_dir, "sn_cell_type_anno_dotplot_MeanRatio_genes.png"), height = 14, width = 10)
-#### Oligo Enrich genes ####
-message(Sys.time(), " - Section: Oligo Enrich genes")
+
 
 #### Oligo Enrich genes ####
+message(Sys.time(), " - Section: Oligo Enrich genes")
 
 dotplot_Enrich_genes_Oligo.3 <- sce |>
     scDotPlot(features = enrichment_stats_top |> filter(cell_type_anno == "Oligo.3") |> pull(ensembl),
@@ -218,11 +218,11 @@ dotplot_Enrich_genes_Oligo.3 <- sce |>
 
 ggsave(dotplot_Enrich_genes_Oligo.3, filename = here(plot_dir, "sn_cell_type_anno_dotplot_Enrich_genes_Oligo.3.pdf"), height = 5, width = 10)
 ggsave(dotplot_Enrich_genes_Oligo.3, filename = here(plot_dir, "sn_cell_type_anno_dotplot_Enrich_genes_Oligo.3.png"), height = 5, width = 10)
+
+
 #### MeanRatio dot plots ####
 message(Sys.time(), " - Section: MeanRatio dot plots")
 celltype <- "Oligo"
-
-#### MeanRatio dot plots ####
 top_MeanRatio_genes <- read_csv(here("processed-data", "04_snRNA-seq", "35_sn_subcluster_marker_modeling", "Oligo", "subtype_MeanRatio_top10_Oligo.csv"))
 
 rowData(sce)$Marker <- NULL
@@ -241,10 +241,10 @@ dotplot_subtype_MeanRatio <- sce |>
               groupLegends = FALSE)
 
 ggsave(dotplot_subtype_MeanRatio, filename = here(plot_dir, sprintf("sn_subtype_%s_dotplot_MeanRatio.pdf", celltype)))
-#### Oligo OPC marker genes ####
-message(Sys.time(), " - Section: Oligo OPC marker genes")
+ggsave(dotplot_subtype_MeanRatio, filename = here(plot_dir, sprintf("sn_subtype_%s_dotplot_MeanRatio.png", celltype)))
 
 #### Oligo OPC marker genes ####
+message(Sys.time(), " - Section: Oligo OPC marker genes")
 
 Oligo_AD_risk_genes <- tibble(BroadCategory= "Disease relevance",
                              Category_short = "AD risk",
@@ -288,8 +288,7 @@ load(here("processed-data","00_project_prep","Oligo_OPC_colors.Rdata"), verbose 
 
 # oligo_lit_markers <- AnnotationDbi::unlist2(oligo_lit_markers)
 # 
-## lineage genes 
-message(Sys.time(), " - Subsection: OPC lineage genes")
+# 
 # oligo_lit_markers[!oligo_lit_markers %in% olig_marker_genes_lit$Gene]
 
 rowData(sce)$oligo_marker <- NULL
@@ -297,6 +296,7 @@ rowData(sce)$oligo_marker <- olig_marker_genes_lit$Category_short[match(rownames
 table(rowData(sce)$oligo_marker)
 
 ## lineage genes 
+message(Sys.time(), " - Subsection: OPC lineage genes")
 oligo_lineage_markers <- olig_marker_genes_lit |> 
     filter(BroadCategory != "Disease relevance", Confidence != "low") |>
     arrange(Category_short) |>
@@ -350,8 +350,7 @@ dotplot_OligoOPC_lineage_exp <- sce[, sce$cell_type_broad == "Oligo" | sce$cell_
               featureAnno = "oligo_marker",
               scale = FALSE,
               annoColors = list("cell_type_anno" = Oligo_OPC_colors),
-## Oligo disease associated genes 
-message(Sys.time(), " - Subsection: Oligo disease associated genes")
+              clusterRows = FALSE,
               groupLegends = FALSE)
 
 ggsave(dotplot_OligoOPC_lineage_exp, filename = here(plot_dir, "sn_subtype_OligoOPC_lineage_dotplot_lit_alt_colors_exp.pdf"))
@@ -359,6 +358,7 @@ ggsave(dotplot_OligoOPC_lineage_exp, filename = here(plot_dir, "sn_subtype_Oligo
 
 
 ## Oligo disease associated genes 
+message(Sys.time(), " - Subsection: Oligo disease associated genes")
 oligo_disease_assoc_markers <- olig_marker_genes_lit |> 
     filter(BroadCategory == "Disease relevance", Confidence != "low") |>
     arrange(Category_short) |>
@@ -386,8 +386,7 @@ dotplot_OligoOPC5_disease_exp <- sce[, sce$cell_type_broad == "Oligo" | sce$cell
               featureAnno = "oligo_marker",
               scale = FALSE,
               # annoColors = list("cell_type_anno" = cell_type_colors$anno),
-## Genes of interest from Bernie Jun 26, 2026
-message(Sys.time(), " - Subsection: Genes of interest (Bernie)")
+              annoColors = list("cell_type_anno" = Oligo_OPC_colors),
               clusterRows = FALSE,
               groupLegends = FALSE)
 
@@ -395,6 +394,7 @@ ggsave(dotplot_OligoOPC5_disease_exp, filename = here(plot_dir, "sn_subtype_Olig
 ggsave(dotplot_OligoOPC5_disease_exp, filename = here(plot_dir, "sn_subtype_OligoOPC5_disease_dotplot_lit_alt_colors_exp.png"), height = 6)
 
 ## Genes of interest from Bernie Jun 26, 2026
+message(Sys.time(), " - Subsection: Genes of interest (Bernie)")
 oligo_explore_genes <- c("FGFR3", "PLPP3", "NTSR2", "RYR3") 
 all(oligo_explore_genes %in% rownames(sce))
 
@@ -404,8 +404,7 @@ dotplot_OligoOPC_explore <- sce[, sce$cell_type_broad == "Oligo" | sce$cell_type
               groupAnno = "cell_type_anno",
               # featureAnno = "oligo_lineage_markers",
               scale = TRUE,
-## Oligo Enrichment genes w/ OPC.5 outgroup
-message(Sys.time(), " - Subsection: Oligo enrichment genes w/ OPC.5 outgroup")
+              annoColors = list("cell_type_anno" = Oligo_OPC_colors),
               clusterRows = FALSE,
               groupLegends = FALSE)
 
@@ -413,6 +412,7 @@ ggsave(dotplot_OligoOPC_explore, filename = here(plot_dir, "sn_subtype_OligoOPC_
 ggsave(dotplot_OligoOPC_explore, filename = here(plot_dir, "sn_subtype_OligoOPC_dotplot_explore.png"), width = 5)
 
 ## Oligo Enrichment genes w/ OPC.5 outgroup
+message(Sys.time(), " - Subsection: Oligo enrichment genes w/ OPC.5 outgroup")
 
 oligo_enrichment_genes <- read_csv(here("processed-data", "04_snRNA-seq", "35_sn_subcluster_marker_modeling", "Oligo", "subtype_enrichment_top10_Oligo.csv")) |>
     select(-`...1`)
@@ -430,8 +430,7 @@ dotplot_OligoOPC5_enrichment <- sce[, sce$cell_type_broad == "Oligo" | sce$cell_
               # annoColors = list("cell_type_anno" = cell_type_colors$anno,
               #                   "oligo_enrich_marker" = cell_type_colors$anno),
               annoColors = list("cell_type_anno" = Oligo_OPC_colors,
-## Oligo markers in ALL cell types
-message(Sys.time(), " - Subsection: Oligo markers in all cell types")
+                                "oligo_enrich_marker" = Oligo_OPC_colors),
               clusterRows = FALSE,
               groupLegends = FALSE)
 
@@ -439,6 +438,7 @@ ggsave(dotplot_OligoOPC5_enrichment, filename = here(plot_dir, "sn_subtype_Oligo
 ggsave(dotplot_OligoOPC5_enrichment, filename = here(plot_dir, "sn_subtype_OligoOPC5_dotplot_enrichment_alt_colors.png"), width = 5)
 
 ## Oligo markers in ALL cell types
+message(Sys.time(), " - Subsection: Oligo markers in all cell types")
 dotplot_OligoEnrichment_all <- sce |>
     scDotPlot(features = oligo_enrichment_genes$gene,
               group = "cell_type_anno",
@@ -464,8 +464,7 @@ dotplot_OligoOPC5_enrichment5 <- sce[, sce$cell_type_broad == "Oligo" | sce$cell
               featureAnno = "oligo_enrich_marker",
               scale = TRUE,
               annoColors = list("cell_type_anno" = Oligo_OPC_colors,
-#### Oligo OPC gene list dotplots ####
-message(Sys.time(), " - Section: Oligo OPC gene list dotplots")
+                                "oligo_enrich_marker" = Oligo_OPC_colors),
               clusterRows = FALSE,
               groupLegends = FALSE)
 
@@ -473,6 +472,7 @@ ggsave(dotplot_OligoOPC5_enrichment5, filename = here(plot_dir, "sn_subtype_Olig
 ggsave(dotplot_OligoOPC5_enrichment5, filename = here(plot_dir, "sn_subtype_OligoOPC5_dotplot_enrichment5_alt_colors.png"), width = 5, height = 5)
 
 #### Oligo OPC gene list dotplots ####
+message(Sys.time(), " - Section: Oligo OPC gene list dotplots")
 
 ## blanchard data
 source(here("external-data", "Blanchard2022", "get_Blanchard_gene_list.R"))
@@ -496,8 +496,7 @@ plot_OligoOPC_dotplot <- function(gene_list, name){
                   clusterRows = TRUE,
                   groupLegends = FALSE)
     
-#### Inhib sub-types ####
-message(Sys.time(), " - Section: Inhib sub-types")
+    ggsave(dotplot_OligoOPC5, filename = here(plot_dir, sprintf("sn_subtype_OligoOPC5_dotplot_%s_alt_colors.pdf", name)), width = 5, height = dotplot_height)
     ggsave(dotplot_OligoOPC5, filename = here(plot_dir, sprintf("sn_subtype_OligoOPC5_dotplot_%s_alt_colors.png", name)), width = 5, height = dotplot_height)
 }
 
@@ -505,6 +504,7 @@ map2(Blanchard_gene_list, names(Blanchard_gene_list), ~plot_OligoOPC_dotplot(.x,
 
 
 #### Inhib sub-types ####
+message(Sys.time(), " - Section: Inhib sub-types")
 
 lit_markers |> filter(cell_type_broad == "Inhib")
 
@@ -529,8 +529,7 @@ dotplot_Inhib <- sce[, sce$cell_type_broad == "Inhib"]|>
               # featureAnno = "LitMarker",
               scale = TRUE,
               annoColors = list("cell_type_anno" = cell_type_colors$anno),
-#### Excit subtypes ####
-message(Sys.time(), " - Section: Excit subtypes")
+               # clusterRows = FALSE,
               groupLegends = FALSE
     )
 
@@ -538,6 +537,7 @@ ggsave(dotplot_Inhib, filename = here(plot_dir, "sn_cell_type_anno_dotplot_Inhib
 ggsave(dotplot_Inhib, filename = here(plot_dir, "sn_cell_type_anno_dotplot_Inhib.png"), height = 5, width = 5)
 
 #### Excit subtypes ####
+message(Sys.time(), " - Section: Excit subtypes")
 excit_annotation_marker <- read_csv(here("external-data", "Claude2026", "ERC_excit_annotation_marker_genes", "ERC_excit_annotation_marker_genes.csv")) |>
     filter(gene %in% rownames(sce))
     
@@ -585,8 +585,7 @@ dotplot_Excit_lit_markers_clustered <- sce[, sce$cell_type_broad == "Excit"]  |>
               annoColors = list("cell_type_anno" = cell_type_colors$anno,
                                 "excit_anno_marker" = excit_anno_colors
                                 ),
-#### Micro sub-types ####
-message(Sys.time(), " - Section: Micro sub-types")
+              clusterRows = TRUE,
               groupLegends = FALSE)
 
 ggsave(dotplot_Excit_lit_markers_clustered, filename = here(plot_dir, "sn_subtype_Excit_dotplot_lit_markers_clustered.pdf"), width = 5)
@@ -594,6 +593,7 @@ ggsave(dotplot_Excit_lit_markers_clustered, filename = here(plot_dir, "sn_subtyp
 
 
 #### Micro sub-types ####
+message(Sys.time(), " - Section: Micro sub-types")
 
 lit_markers |> filter(cell_type_broad %in% c("Micro", "Macro"))
 
@@ -628,8 +628,7 @@ dotplot_Micro_logCounts <- sce[, sce$cell_type_broad == "Micro" | sce$cell_type_
               # featureAnno = "LitMarker",
               scale = FALSE,
               annoColors = list("cell_type_anno" = cell_type_colors$anno),
-#### Astro sub-types ####
-message(Sys.time(), " - Section: Astro sub-types")
+              clusterRows = FALSE,
               groupLegends = FALSE
     )
 
@@ -637,6 +636,7 @@ ggsave(dotplot_Micro_logCounts, filename = here(plot_dir, "sn_cell_type_anno_dot
 ggsave(dotplot_Micro_logCounts, filename = here(plot_dir, "sn_cell_type_anno_dotplot_Micro_logCounts.png"), height = 5, width = 5)
 
 #### Astro sub-types ####
+message(Sys.time(), " - Section: Astro sub-types")
 
 lit_markers |> filter(cell_type_broad == "Astro")
 
