@@ -332,6 +332,98 @@ dotplot_Oligo_AD_logCounts <- spe_oligo |>
 ggsave(dotplot_Oligo_AD_logCounts, filename = here(plot_dir, "Xenium_cell_type_dotplot_Oligo_AD_genes_logCounts.pdf"), height = 6)
 ggsave(dotplot_Oligo_AD_logCounts, filename = here(plot_dir, "Xenium_cell_type_dotplot_Oligo_AD_genes_logCounts.png"), height = 6)
 
+#### Oligo OPC lineage and disease gene dotplots (mirrors 04_snRNA-seq/36_sn_subcluster_dotplot.R) ####
+message(Sys.time(), " - Section: Oligo OPC lit marker dotplots")
+
+load(here("processed-data", "00_project_prep", "Oligo_OPC_colors.Rdata"), verbose = TRUE)
+
+oligo_lit_markers <- read_xlsx(here("external-data", "Claude2026", "olig_marker_genes_lit_comparison", "oligodendrocyte_marker_genes_lit_comparison.xlsx")) |>
+    filter(Gene %in% rownames(spe_ct), Category_short != "Amyloid processing", Gene != "APOE") |>
+    mutate(Category_short = gsub(" / ", "/", Category_short)) |>
+    bind_rows(tibble(BroadCategory = "Disease relevance",
+                     Category_short = "AD risk",
+                     Gene = c("APOE", "APP", "BACE1", "PSEN1", "PSEN2", "MAPT", "SORCS1"),
+                     Confidence = "High") |>
+                  filter(Gene %in% rownames(spe_ct)))
+
+## levels
+category_levels <- oligo_lit_markers |>
+    count(BroadCategory, Category_short) |>
+    arrange(BroadCategory, Category_short) |>
+    pull(Category_short) |>
+    setdiff("Committed Precursor") |>
+    append("Committed Precursor", after = 8)
+
+oligo_lit_markers <- oligo_lit_markers |>
+    mutate(Category_short = factor(Category_short, levels = category_levels))
+
+oligo_lineage_genes <- oligo_lit_markers |>
+    filter(BroadCategory != "Disease relevance", Confidence != "low") |>
+    arrange(Category_short) |>
+    pull(Gene)
+
+oligo_disease_genes <- oligo_lit_markers |>
+    filter(BroadCategory == "Disease relevance", Confidence != "low") |>
+    arrange(Category_short) |>
+    pull(Gene)
+
+rowData(spe_ct)$oligo_marker <- NULL
+rowData(spe_ct)$oligo_marker <- oligo_lit_markers$Category_short[match(rownames(spe_ct), oligo_lit_markers$Gene)]
+
+spe_OPC5_oligo <- spe_ct[, spe_ct$cell_type_broad == "Oligo" | spe_ct$cell_type_anno == "OPC.5"]
+
+dotplot_Oligo_OPC5_lineage <- spe_OPC5_oligo |>
+    scDotPlot(features = oligo_lineage_genes,
+              group = "cell_type_anno",
+              groupAnno = "cell_type_anno",
+              featureAnno = "oligo_marker",
+              scale = TRUE,
+              annoColors = list("cell_type_anno" = Oligo_OPC_colors),
+              clusterRows = FALSE,
+              groupLegends = FALSE)
+
+ggsave(dotplot_Oligo_OPC5_lineage, filename = here(plot_dir, "Xenium_cell_type_dotplot_OligoOPC5_lineage_lit_alt_colors.pdf"))
+ggsave(dotplot_Oligo_OPC5_lineage, filename = here(plot_dir, "Xenium_cell_type_dotplot_OligoOPC5_lineage_lit_alt_colors.png"))
+
+dotplot_Oligo_OPC5_disease <- spe_OPC5_oligo |>
+    scDotPlot(features = oligo_disease_genes,
+              group = "cell_type_anno",
+              groupAnno = "cell_type_anno",
+              featureAnno = "oligo_marker",
+              scale = TRUE,
+              annoColors = list("cell_type_anno" = Oligo_OPC_colors),
+              clusterRows = FALSE,
+              groupLegends = FALSE)
+
+ggsave(dotplot_Oligo_OPC5_disease, filename = here(plot_dir, "Xenium_cell_type_dotplot_OligoOPC5_disease_lit_alt_colors.pdf"), height = 6)
+ggsave(dotplot_Oligo_OPC5_disease, filename = here(plot_dir, "Xenium_cell_type_dotplot_OligoOPC5_disease_lit_alt_colors.png"), height = 6)
+
+dotplot_Oligo_OPC5_lineage_exp <- spe_OPC5_oligo |>
+    scDotPlot(features = oligo_lineage_genes,
+              group = "cell_type_anno",
+              groupAnno = "cell_type_anno",
+              featureAnno = "oligo_marker",
+              scale = FALSE,
+              annoColors = list("cell_type_anno" = Oligo_OPC_colors),
+              clusterRows = FALSE,
+              groupLegends = FALSE)
+
+ggsave(dotplot_Oligo_OPC5_lineage_exp, filename = here(plot_dir, "Xenium_cell_type_dotplot_OligoOPC5_lineage_lit_alt_colors_exp.pdf"))
+ggsave(dotplot_Oligo_OPC5_lineage_exp, filename = here(plot_dir, "Xenium_cell_type_dotplot_OligoOPC5_lineage_lit_alt_colors_exp.png"))
+
+dotplot_Oligo_OPC5_disease_exp <- spe_OPC5_oligo |>
+    scDotPlot(features = oligo_disease_genes,
+              group = "cell_type_anno",
+              groupAnno = "cell_type_anno",
+              featureAnno = "oligo_marker",
+              scale = FALSE,
+              annoColors = list("cell_type_anno" = Oligo_OPC_colors),
+              clusterRows = FALSE,
+              groupLegends = FALSE)
+
+ggsave(dotplot_Oligo_OPC5_disease_exp, filename = here(plot_dir, "Xenium_cell_type_dotplot_OligoOPC5_disease_lit_alt_colors_exp.pdf"), height = 6)
+ggsave(dotplot_Oligo_OPC5_disease_exp, filename = here(plot_dir, "Xenium_cell_type_dotplot_OligoOPC5_disease_lit_alt_colors_exp.png"), height = 6)
+
 #### Violin plots: TREM2 (Micro), SERPINA3 (Oligo) ####
 message(Sys.time(), " - Section: violin plots")
 library("DeconvoBuddies")
