@@ -194,13 +194,14 @@ walk2(go_result_validate, names(go_result_validate), function(gr, ont) {
 dev.off()
 
 
-select_terms <- c("oligodendrocyte differentiation", # BP Down SOX10/LPAR1/OPALIN
-                  "myelination" ,# BP Down  "SOX10/LPAR1/BCAS1/UGT8/ERBB3"
-                  "regulation of membrane potential", #BP Up NTRK3/SLC4A4/LRRK2/SNTA1/SLC17A7
-                  "response to corticosterone", #BP Up FOS/NTRK3
-                  "presynaptic membrane", ## CC down NRXN3/PTPRD/LPAR1
-                  "glutamatergic synapse", ## CC up GPM6A/NPTXR/NTRK3/NRG3/LRRK2/CPNE4
-                  "transmembrane signaling receptor activity" ## MF down  NRXN3/PTPRD/LPAR1/ERBB3
+## Selected significant terms for display; selection does not change GO testing.
+## Gene comments reflect the saved Xenium-supported subset enrichment results.
+select_terms <- c("oligodendrocyte differentiation", # BP down: SOX10/LPAR1/OPALIN
+                  "myelination", # BP down: SOX10/LPAR1/BCAS1/UGT8/ERBB3
+                  "cellular response to calcium ion", # BP up: FOS/CPNE4/NRXN1
+                  "presynaptic membrane", # CC down: NRXN3/PTPRD/LPAR1; up: GPM6A/GAD2/NRXN1
+                  "glutamatergic synapse", # CC up: GPM6A/NPTXR/LRRK2/CPNE4/NRXN1
+                  "transmembrane signaling receptor activity" # MF down: NRXN3/PTPRD/LPAR1/ERBB3
                   ) 
 
 compare_clus_select <- compare_clus_validate |> 
