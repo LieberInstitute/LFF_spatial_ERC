@@ -5,6 +5,7 @@ library("sessioninfo")
 library("HDF5Array")
 library("Matrix")
 library("tidyverse")
+library("qs2")
 
 ## Load HD5F sce
 message(Sys.time(), "- load SCEe")
@@ -73,6 +74,11 @@ sce
 message(Sys.time(), "- Save data RDS")
 saveRDS(sce, file = here("code", "06_iSEE_app", "sce_ERC_iSEE.rds"))
 saveRDS(sn_colors, file = here("code", "06_iSEE_app", "sn_colors.rds"))
+
+## save qs2 for app loading
+message(Sys.time(), "- Save data qs2")
+qs2::qs_save(sce, file = here("code", "06_iSEE_app", "sce_ERC_iSEE.qs2"))
+qs2::qs_save(sn_colors, file = here("code", "06_iSEE_app", "sn_colors.qs2"))
 
 ## save HDF5
 message(Sys.time(), "- Save data HDF5")
