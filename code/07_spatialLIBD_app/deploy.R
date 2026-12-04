@@ -19,10 +19,10 @@ rsconnect::deployApp(
     appDir = here("code", "07_spatialLIBD_app"),
     appFiles = c(
         "app.R",
-        "spe_ERC_app.rds",
-        "spe_pseudobulk_k09.rds",
-        "modeling_results_k09.rds",
-        "sig_genes_k09.rds",
+        "spe_ERC_app.qs2",
+        "spe_pseudobulk-SpD.qs2",
+        "modeling-results-SpD.qs2",
+        "sig_genes_SpD.qs2",
         withr::with_dir(here("code", "07_spatialLIBD_app"), dir("www", full.names = TRUE))
     ),
     appName = "LFF_ERC_Visium",

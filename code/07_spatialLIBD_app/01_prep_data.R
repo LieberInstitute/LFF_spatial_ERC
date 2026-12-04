@@ -59,6 +59,7 @@ spe
 # imgData names(4): sample_id image_id data scaleFactor
 
 saveRDS(spe, here("code", "07_spatialLIBD_app", "spe_ERC_app.rds"))
+qs2::qs_save(spe, file = here("code", "07_spatialLIBD_app", "spe_ERC_app.qs2"))
 
 #### Extract sig genes #####
 
@@ -101,6 +102,11 @@ nrow(sig_genes)
 # 1023032
 
 saveRDS(sig_genes, file = here("processed-data", "05_spe_correct_cluster", "20_model_pseudobulk_anno", "sig_genes_SpD.rds"))
+
+## Export supporting data as qs2 directly into the app directory
+qs2::qs_save(spe_pb, file = here("code", "07_spatialLIBD_app", "spe_pseudobulk-SpD.qs2"))
+qs2::qs_save(modeling_results, file = here("code", "07_spatialLIBD_app", "modeling-results-SpD.qs2"))
+qs2::qs_save(sig_genes, file = here("code", "07_spatialLIBD_app", "sig_genes_SpD.qs2"))
 
 # slurmjobs::job_single('01_prep_data', create_shell = TRUE, memory = '50G', command = "Rscript 01_prep_data.R")
 

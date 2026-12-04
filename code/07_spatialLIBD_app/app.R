@@ -10,21 +10,21 @@ options(repos = BiocManager::repositories())
 
 #### load data ####
 ## main spe object
-spe <- readRDS("spe_ERC_app.rds")
+spe <- qs2::qs_read("spe_ERC_app.qs2")
 
 # Add gene search
 rowData(spe)$gene_search <- paste0(rowData(spe)$gene_name, "; ", rowData(spe)$gene_id)
 
 ## k09 pseudobulk +modeling data
-spe_pb <- readRDS("spe_pseudobulk-SpD.rds")
+spe_pb <- qs2::qs_read("spe_pseudobulk-SpD.qs2")
 
 ## define spatialLIBD column
 spe_pb$spatialLIBD <- spe_pb$SpD
 
 # here::here("processed-data","05_spe_correct_cluster","20_model_pseudobulk_anno","spe_pseudobulk-SpD.rds")
 
-modeling_results <- readRDS("modeling-results-SpD.rds")
-sig_genes <- readRDS("sig_genes_SpD.rds")
+modeling_results <- qs2::qs_read("modeling-results-SpD.qs2")
+sig_genes <- qs2::qs_read("sig_genes_SpD.qs2")
 
 ## Quickly explore the data
 vars <- colnames(colData(spe))
