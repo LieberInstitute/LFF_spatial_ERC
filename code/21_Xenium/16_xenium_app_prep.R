@@ -50,7 +50,7 @@ rowData(spe)$gene_search <- paste0(rowData(spe)$gene_name, "; ", rowData(spe)$ge
 rownames(spe) <- rowData(spe)$gene_id
 
 spe$key <- colnames(spe)
-spe$ManualAnnotation <- spe$SpX
+spe$ManualAnnotation <- spe$xSpD
 
 
 check_spe(spe, 
@@ -64,9 +64,17 @@ message(Sys.time(), " - Save qs2")
 qs2::qs_save(spe, file = here(data_dir, "spe_xenium_app.qs2"))
 saveRDS(spe, file = here(data_dir, "spe_xenium_app.rds"))
 
-spe_pb <- readRDS(here::here("processed-data", "21_Xenium", "14_xenium_pseudobulk_model_register", "spe_xenium_pseudobulk-SpX.rds"))
-saveRDS(spe_pb, file = here(data_dir, "spe_xenium_pseudobulk-SpX.rds"))
+spe_pb <- readRDS(here::here("processed-data", "21_Xenium", "14_xenium_pseudobulk_model_register", "spe_xenium_pseudobulk-xSpD.rds"))
+saveRDS(spe_pb, file = here(data_dir, "spe_xenium_pseudobulk-xSpD.rds"))
 
-modeling_results <- readRDS(here::here("processed-data", "21_Xenium", "14_xenium_pseudobulk_model_register", "xenium_modeling_results-SpX.rds"))
-saveRDS(modeling_results, file = here(data_dir, "xenium_modeling_results-SpX.rds"))
+modeling_results <- readRDS(here::here("processed-data", "21_Xenium", "14_xenium_pseudobulk_model_register", "xenium_modeling_results-xSpD.rds"))
+saveRDS(modeling_results, file = here(data_dir, "xenium_modeling_results-xSpD.rds"))
 
+# slurmjobs::job_single('16_xenium_app_prep', create_shell = TRUE, memory = '50G', command = "Rscript 16_xenium_app_prep.R")
+
+## Reproducibility information
+print("Reproducibility information:")
+Sys.time()
+proc.time()
+options(width = 120)
+session_info()
