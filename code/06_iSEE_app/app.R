@@ -92,7 +92,7 @@ initial[["FeatureAssayPlot1"]] <- new("FeatureAssayPlot", Assay = "logcounts", X
 ################################################################################
 
 initial[["ComplexHeatmapPlot1"]] <- new("ComplexHeatmapPlot", Assay = "logcounts", CustomRows = TRUE, 
-                                        CustomRowsText = "AQP4\nCD68\nPDGFRA\nMOBP\nCLDN5\nSLC17A7\nGAD1", 
+                                        CustomRowsText = "AQP4\nAPOE\nCD68\nPDGFRA\nSOX10\nOPALIN\nMOBP\nPLP1\nCLDN5\nSLC17A7\nRELN\nGAD1\nTREM2", 
                                         CapRowSelection = 200L, ClusterRows = FALSE, ClusterRowsDistance = "spearman", 
                                         ClusterRowsMethod = "ward.D2", DataBoxOpen = FALSE, VisualChoices = "Annotations", 
                                         ColumnData = "cell_type_anno", RowData = character(0), CustomBounds = FALSE, 
