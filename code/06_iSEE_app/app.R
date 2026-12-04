@@ -1,10 +1,11 @@
 library("SingleCellExperiment")
 library("iSEE")
 library("shiny")
+library("qs2")
 
 ## Load data
-sce <- readRDS("sce_ERC_iSEE.rds")
-sn_colors <- readRDS("sn_colors.rds")
+sce <- qs2::qs_read("sce_ERC_iSEE.qs2")
+sn_colors <- qs2::qs_read("sn_colors.qs2")
 
 sce <- registerAppOptions(sce, color.maxlevels = 38)
 
