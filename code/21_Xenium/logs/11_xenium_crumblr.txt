@@ -1,10 +1,10 @@
 **** Job starts ****
-Fri Nov 13 06:04:47 PM EST 2026
+Wed Nov 18 12:14:26 PM EST 2026
 **** JHPCE info ****
 User: lhuuki
-Job id: 37058637
+Job id: 37137104
 Job name: 11_xenium_crumblr
-Node name: compute-110
+Node name: compute-122
 Task id: 
 Loading conda_R/4.5.x
 
@@ -151,14 +151,14 @@ Loading objects:
   APOE_carrier_colors_dark
   sample_colors
   APOE_carrier_anc_colors
-2026-11-13 18:05:02.188637- Load xenium data
-2026-11-13 18:05:54.700558- Summarize xenium proportions
+2026-11-18 12:14:41.05567- Load xenium data
+2026-11-18 12:15:38.07574- Summarize xenium proportions
 Joining with `by = join_by(sample_id)`
 [1] TRUE
 [1] TRUE
 Joining with `by = join_by(sample_id)`
 Joining with `by = join_by(cluster, sample_id)`
-2026-11-13 18:05:57.474386- Check variable cor
+2026-11-18 12:15:40.220925- Check variable cor
 Warning messages:
 1: the ‘subbars’ function has moved to the reformulas package. Please update your imports, or ask an upstream package maintainer to do so. 
 2: In canCorPairs(form, erc_info) : Regression model may be problematic.
@@ -166,15 +166,15 @@ High colinearity between variables:
   Run and chip
 null device 
           1 
-2026-11-13 18:05:57.596249- CRUMBLR PCA
+2026-11-18 12:15:40.328438- CRUMBLR PCA
 Saving 7 x 7 in image
-2026-11-13 18:05:59.910624- CLR plots
+2026-11-18 12:15:42.403846- CLR plots
 Saving 10 x 7 in image
 Saving 10 x 7 in image
 Saving 7 x 7 in image
 Saving 7 x 7 in image
-2026-11-13 18:06:09.395765Save data
-2026-11-13 18:06:09.659643- Run DREAM + eBayes
+2026-11-18 12:15:51.456793Save data
+2026-11-18 12:15:51.736315- Run DREAM + eBayes
 Loading objects:
   dend
   tree.clusCollapsed
@@ -203,7 +203,7 @@ xVasc_im    0.9400862 -4.775374 0.3537870      -0.5493459       0.8374993
 xWMuf       0.9400862 -4.755162 0.1617388      -0.2697873       0.3642288
 xVasc_mural 0.9400862 -4.778162 0.2653852      -0.5469116       0.4933984
 xL1_inhib   0.9400862 -4.728631 0.1712957      -0.3488992       0.3225799
-2026-11-13 18:06:09.732404- Run cleanY
+2026-11-18 12:15:51.798139- Run cleanY
                 Br1039      Br1556     Br1706      Br2582     Br5161     Br5367
 xVasc_mural -1.6114726 -0.94361993 -0.7814543 -0.30735809 -0.7663225 -1.1265856
 xVasc_im    -2.8950368 -1.46607969 -1.2942569 -0.97113888 -1.7956458 -2.1960314

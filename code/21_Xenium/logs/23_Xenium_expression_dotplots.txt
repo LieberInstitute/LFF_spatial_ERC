@@ -1,10 +1,10 @@
 **** Job starts ****
-Wed Nov 18 01:56:06 PM EST 2026
+Tue Dec  1 11:24:04 AM EST 2026
 **** JHPCE info ****
 User: lhuuki
-Job id: 37138168
+Job id: 37715293
 Job name: 23_Xenium_expression_dotplots
-Node name: compute-178
+Node name: compute-121
 Task id: 
 Loading conda_R/4.5.x
 
@@ -123,7 +123,7 @@ qs2 0.4.0
 ✖ lubridate::second<-() masks S4Vectors::second<-()
 ✖ dplyr::slice()        masks IRanges::slice()
 ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
-2026-11-18 13:56:17.352969 - Load Xenium SPE
+2026-12-01 11:24:17.929325 - Load Xenium SPE
 Loading required namespace: SpatialExperiment
 class: SpatialExperiment 
 dim: 366 447183 
@@ -138,6 +138,8 @@ reducedDimNames(6): PCA TSNE ... HARMONY UMAP_HARMONY
 mainExpName: NULL
 altExpNames(0):
 Loading objects:
+  cell_type_colors
+Loading objects:
   ancestry_colors
   sex_colors
   APOE_genotype_colors
@@ -145,7 +147,7 @@ Loading objects:
   APOE_carrier_colors_dark
   sample_colors
   APOE_carrier_anc_colors
-2026-11-18 13:57:04.49783 - Section: lit dotplots
+2026-12-01 11:25:03.438642 - Section: lit dotplots
 Rows: 57 Columns: 4
 ── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
@@ -162,7 +164,7 @@ Interneuron      Layer1      Layer2      Layer4     Layer5b      Layer6
 Saving 7 x 7 in image
 Saving 7 x 7 in image
 [1] FALSE FALSE FALSE FALSE FALSE FALSE
-2026-11-18 13:57:11.16961 - Section: MeanRatio dotplots
+2026-12-01 11:25:12.435544 - Section: MeanRatio dotplots
 Loading objects:
   marker_stats
 Loading objects:
@@ -182,7 +184,7 @@ Loading objects:
 
  vVasc    vL1    vL2 vInhib    vLD   vL5a   vL5b    vL6  vWMuf  vWMpv   vWMd 
      1      6      6      6      2      3      3      2      0      0      6 
-2026-11-18 13:57:13.740685 - Section: enrichment dotplot
+2026-12-01 11:25:15.913012 - Section: enrichment dotplot
 Rows: 110 Columns: 10
 ── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
@@ -191,26 +193,320 @@ dbl (6): top, stat, pval, fdr, gene_index, logFC
 
 ℹ Use `spec()` to retrieve the full column specification for this data.
 ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+Dropping non-unique enrichment genes: 
 # A tibble: 11 × 2
    xSpD            n
    <fct>       <int>
  1 xVasc_mural     5
  2 xVasc_im        5
- 3 xGL             5
+ 3 xGL             4
  4 xL2             5
  5 xL1_inhib       5
  6 xLD_glia        5
  7 xVasc_adj       5
  8 xL5             5
  9 xL6             5
-10 xWMuf           5
+10 xWMuf           4
 11 xWMd            5
 
 xVasc_mural    xVasc_im         xGL         xL2   xL1_inhib    xLD_glia 
-          5           5           5           5           5           4 
+          5           5           4           5           5           5 
   xVasc_adj         xL5         xL6       xWMuf        xWMd 
           5           5           5           4           5 
-Error in `levels<-`(`*tmp*`, value = as.character(levels)) : 
-  factor level [29] is duplicated
-Calls: scDotPlot ... <Anonymous> -> %>% -> <Anonymous> -> .handle_features -> factor
-Execution halted
+2026-12-01 11:25:17.882996 - Section: key genes dotplot
+Rows: 18 Columns: 4
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (4): xSpD, gene, source_type, note
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+
+        xGL   xL1_inhib         xL2         xL5         xL6    xLD_glia 
+          2           1           1           2           2           2 
+  xVasc_adj    xVasc_im xVasc_mural        xWMd       xWMuf 
+          1           1           2           2           2 
+2026-12-01 11:25:21.063663 - Section: Micro and Oligo AD genes
+2026-12-01 11:25:21.064712 - Load cell type spe for AD gene plots
+2026-12-01 11:25:33.038469 - Read Oligo gene list xlsx
+Micro genes not on panel: C1QB, CSF1R, HLA-DRA, CD33
+Oligo genes not on panel: BACE1, B2M, HLA class I (MHC-I), C4B, CD74, HLA-DRA, IL33, CDKN1A, DDIT3, TNFRSF1A, IL1B, HMOX1, TNF, ERK, ERK2
+Saving 7 x 6 in image
+Saving 7 x 6 in image
+Saving 7 x 6 in image
+Saving 7 x 6 in image
+2026-12-01 11:25:46.077889 - Section: Oligo OPC lit marker dotplots
+Loading objects:
+  Oligo_OPC_colors
+Saving 7 x 7 in image
+Saving 7 x 7 in image
+Saving 7 x 6 in image
+Saving 7 x 6 in image
+Saving 7 x 7 in image
+Saving 7 x 7 in image
+Saving 7 x 6 in image
+Saving 7 x 6 in image
+2026-12-01 11:25:59.721602 - Section: violin plots
+[1] "Reproducibility information:"
+[1] "2026-12-01 11:26:08 EST"
+   user  system elapsed 
+ 89.046   6.900 122.863 
+─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+ setting  value
+ version  R version 4.5.3 Patched (2026-03-11 r90451)
+ os       Rocky Linux 9.4 (Blue Onyx)
+ system   x86_64, linux-gnu
+ ui       X11
+ language (EN)
+ collate  en_US.UTF-8
+ ctype    en_US.UTF-8
+ tz       US/Eastern
+ date     2026-12-01
+ pandoc   3.7.0.1 @ /jhpce/shared/community/core/conda_R/4.5.x/bin/pandoc
+ quarto   NA
+
+─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+ package              * version   date (UTC) lib source
+ abind                  1.4-8     2024-09-12 [2] CRAN (R 4.5.0)
+ AnnotationDbi          1.72.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ AnnotationHub          4.0.0     2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ ape                    5.8-1     2024-12-16 [1] CRAN (R 4.5.3)
+ aplot                  0.3.2     2026-09-22 [1] CRAN (R 4.5.3)
+ attempt                0.3.1     2020-05-03 [2] CRAN (R 4.5.0)
+ beachmat               2.26.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ beeswarm               0.4.0     2021-06-01 [2] CRAN (R 4.5.0)
+ benchmarkme            1.0.8     2022-06-12 [2] CRAN (R 4.5.0)
+ benchmarkmeData        2.0.0     2026-01-19 [2] CRAN (R 4.5.2)
+ Biobase              * 2.70.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ BiocFileCache          3.0.0     2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ BiocGenerics         * 0.56.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ BiocIO                 1.20.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ BiocManager            1.30.27   2025-11-14 [2] CRAN (R 4.5.2)
+ BiocNeighbors          2.4.0     2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ BiocParallel           1.44.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ BiocSingular           1.26.1    2025-11-17 [2] Bioconductor 3.22 (R 4.5.2)
+ BiocVersion            3.22.0    2025-04-15 [2] Bioconductor 3.22 (R 4.5.0)
+ Biostrings             2.78.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ bit                    4.6.0     2025-03-06 [2] CRAN (R 4.5.0)
+ bit64                  4.8.4     2026-08-20 [2] CRAN (R 4.5.3)
+ bitops                 1.1-0     2026-07-30 [2] CRAN (R 4.5.3)
+ blob                   1.3.0     2026-01-14 [2] CRAN (R 4.5.2)
+ bluster                1.20.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ bslib                  0.12.0    2026-08-04 [2] CRAN (R 4.5.3)
+ cachem                 1.1.0     2024-05-16 [2] CRAN (R 4.5.0)
+ cellranger             1.1.0     2016-07-27 [2] CRAN (R 4.5.0)
+ charport               0.2.0     2026-11-06 [1] CRAN (R 4.5.3)
+ cigarillo              1.0.0     2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ circlize               0.4.18    2026-04-04 [2] CRAN (R 4.5.3)
+ cli                    3.6.6     2026-04-09 [2] CRAN (R 4.5.3)
+ clue                   0.3-68    2026-03-26 [2] CRAN (R 4.5.3)
+ cluster                2.1.8.2   2026-02-05 [3] CRAN (R 4.5.3)
+ codetools              0.2-20    2024-03-31 [3] CRAN (R 4.5.3)
+ colorspace             2.1-4     2026-10-08 [1] CRAN (R 4.5.3)
+ ComplexHeatmap         2.26.1    2026-02-03 [2] Bioconductor 3.22 (R 4.5.2)
+ config                 0.3.2     2023-08-30 [2] CRAN (R 4.5.0)
+ cowplot                1.2.0     2025-07-07 [2] CRAN (R 4.5.1)
+ crayon                 1.5.3     2024-06-20 [2] CRAN (R 4.5.0)
+ curl                   8.0.0     2026-08-25 [2] CRAN (R 4.5.3)
+ data.table             1.18.6.1  2026-08-24 [2] CRAN (R 4.5.3)
+ DBI                    1.3.0     2026-02-25 [2] CRAN (R 4.5.2)
+ dbplyr                 2.6.0     2026-06-17 [2] CRAN (R 4.5.3)
+ DeconvoBuddies       * 1.2.0     2025-10-29 [1] Bioconductor 3.22 (R 4.5.3)
+ DelayedArray           0.36.1    2026-03-31 [2] Bioconductor 3.22 (R 4.5.3)
+ DelayedMatrixStats     1.32.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ deldir                 2.0-4     2024-02-28 [2] CRAN (R 4.5.0)
+ dichromat              2.0-1     2026-07-22 [2] CRAN (R 4.5.3)
+ digest                 0.6.39    2025-11-19 [2] CRAN (R 4.5.2)
+ doParallel             1.0.17    2022-02-07 [2] CRAN (R 4.5.0)
+ dotCall64              1.2       2024-10-04 [2] CRAN (R 4.5.0)
+ dplyr                * 1.2.1     2026-04-03 [2] CRAN (R 4.5.3)
+ dqrng                  0.4.1     2024-05-28 [2] CRAN (R 4.5.0)
+ DT                     0.34.0    2025-09-02 [2] CRAN (R 4.5.1)
+ edgeR                  4.8.2     2025-12-25 [2] Bioconductor 3.22 (R 4.5.2)
+ ExperimentHub          3.0.0     2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ farver                 2.1.2     2024-05-13 [2] CRAN (R 4.5.0)
+ fastDummies            1.7.6     2026-04-22 [2] CRAN (R 4.5.3)
+ fastmap                1.2.0     2024-05-15 [2] CRAN (R 4.5.0)
+ filelock               1.0.3     2023-12-11 [2] CRAN (R 4.5.0)
+ fitdistrplus           1.2-6     2026-01-24 [2] CRAN (R 4.5.2)
+ fontBitstreamVera      0.1.1     2017-02-01 [1] CRAN (R 4.5.3)
+ fontLiberation         0.1.0     2016-10-15 [1] CRAN (R 4.5.3)
+ fontquiver             0.2.1     2017-02-01 [1] CRAN (R 4.5.3)
+ forcats              * 1.0.1     2025-09-25 [2] CRAN (R 4.5.1)
+ foreach                1.5.2     2022-02-02 [2] CRAN (R 4.5.0)
+ fs                     2.1.0     2026-04-18 [2] CRAN (R 4.5.3)
+ future                 1.82.0    2026-11-02 [1] CRAN (R 4.5.3)
+ future.apply           1.20.2    2026-02-20 [2] CRAN (R 4.5.2)
+ gdtools                0.5.3     2026-11-05 [1] CRAN (R 4.5.3)
+ generics             * 0.1.4     2025-05-09 [2] CRAN (R 4.5.0)
+ GenomicAlignments      1.46.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ GenomicRanges        * 1.62.1    2025-12-08 [2] Bioconductor 3.22 (R 4.5.2)
+ GetoptLong             1.1.1     2026-04-08 [2] CRAN (R 4.5.3)
+ ggbeeswarm             0.7.3     2025-11-29 [2] CRAN (R 4.5.2)
+ ggfun                  0.2.2     2026-10-09 [1] CRAN (R 4.5.3)
+ ggiraph                0.9.6     2026-02-21 [1] CRAN (R 4.5.3)
+ ggplot2              * 4.0.3     2026-04-22 [2] CRAN (R 4.5.3)
+ ggplotify              0.1.4     2026-10-12 [1] CRAN (R 4.5.3)
+ ggrepel                0.9.8     2026-03-17 [2] CRAN (R 4.5.3)
+ ggridges               0.5.7     2025-08-27 [2] CRAN (R 4.5.1)
+ ggsci                  5.2.0     2026-07-30 [2] CRAN (R 4.5.3)
+ ggtree                 4.0.5     2026-03-17 [1] Bioconductor 3.22 (R 4.5.3)
+ GlobalOptions          0.1.4     2026-04-08 [2] CRAN (R 4.5.3)
+ globals                0.19.1    2026-03-13 [2] CRAN (R 4.5.3)
+ glue                   1.8.1     2026-04-17 [2] CRAN (R 4.5.3)
+ goftest                1.2-3     2021-10-07 [2] CRAN (R 4.5.0)
+ golem                  1.0.1     2026-07-07 [2] CRAN (R 4.5.3)
+ gridExtra              2.3.1     2026-06-25 [2] CRAN (R 4.5.3)
+ gridGraphics           0.5-1     2020-12-13 [1] CRAN (R 4.5.3)
+ gtable                 0.3.6     2024-10-25 [2] CRAN (R 4.5.0)
+ here                 * 1.0.2     2025-09-15 [2] CRAN (R 4.5.1)
+ hms                    1.1.4     2025-10-17 [2] CRAN (R 4.5.1)
+ htmltools              0.5.9     2025-12-04 [2] CRAN (R 4.5.2)
+ htmlwidgets            1.6.4     2023-12-06 [2] CRAN (R 4.5.0)
+ httpuv                 1.6.17    2026-03-18 [2] CRAN (R 4.5.3)
+ httr                   1.4.9     2026-09-01 [1] CRAN (R 4.5.3)
+ httr2                  1.3.0     2026-07-13 [2] CRAN (R 4.5.3)
+ ica                    1.0-3     2022-07-08 [2] CRAN (R 4.5.0)
+ igraph                 2.3.3     2026-06-26 [2] CRAN (R 4.5.3)
+ IRanges              * 2.44.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ irlba                  2.3.7     2026-01-30 [2] CRAN (R 4.5.2)
+ iterators              1.0.14    2022-02-05 [2] CRAN (R 4.5.0)
+ jquerylib              0.1.4     2021-04-26 [2] CRAN (R 4.5.0)
+ jsonlite               2.0.0     2025-03-27 [2] CRAN (R 4.5.0)
+ KEGGREST               1.50.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ KernSmooth             2.23-26   2025-01-01 [3] CRAN (R 4.5.3)
+ labeling               0.4.3     2023-08-29 [2] CRAN (R 4.5.0)
+ later                  1.4.8     2026-03-05 [2] CRAN (R 4.5.3)
+ lattice                0.22-9    2026-02-09 [3] CRAN (R 4.5.3)
+ lazyeval               0.2.3     2026-04-04 [2] CRAN (R 4.5.3)
+ lifecycle              1.0.5     2026-01-08 [2] CRAN (R 4.5.2)
+ limma                  3.66.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ listenv                1.0.0     2026-06-22 [2] CRAN (R 4.5.3)
+ lmtest                 0.9-40    2022-03-21 [2] CRAN (R 4.5.0)
+ locfit                 1.5-9.12  2025-03-05 [2] CRAN (R 4.5.0)
+ lubridate            * 1.9.5     2026-02-04 [2] CRAN (R 4.5.2)
+ magick                 2.9.1     2026-02-28 [2] CRAN (R 4.5.2)
+ magrittr               2.0.5     2026-04-04 [2] CRAN (R 4.5.3)
+ MASS                   7.3-65    2025-02-28 [3] CRAN (R 4.5.3)
+ Matrix                 1.7-4     2025-08-28 [3] CRAN (R 4.5.3)
+ MatrixGenerics       * 1.22.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ matrixStats          * 1.5.0     2025-01-07 [2] CRAN (R 4.5.0)
+ memoise                2.0.1     2021-11-26 [2] CRAN (R 4.5.0)
+ metapod                1.18.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ mime                   0.13      2025-03-17 [2] CRAN (R 4.5.0)
+ miniUI                 0.1.2     2025-04-17 [2] CRAN (R 4.5.0)
+ nlme                   3.1-168   2025-03-31 [3] CRAN (R 4.5.3)
+ otel                   0.2.0     2025-08-29 [2] CRAN (R 4.5.2)
+ paletteer              1.7.0     2026-01-08 [2] CRAN (R 4.5.2)
+ parallelly             1.48.0    2026-06-29 [2] CRAN (R 4.5.3)
+ patchwork              1.3.2     2025-08-25 [2] CRAN (R 4.5.1)
+ pbapply                1.7-5     2026-09-01 [1] CRAN (R 4.5.3)
+ pillar                 1.11.1    2025-09-17 [2] CRAN (R 4.5.1)
+ pkgconfig              2.0.3     2019-09-22 [2] CRAN (R 4.5.0)
+ plotly                 4.12.1    2026-07-22 [2] CRAN (R 4.5.3)
+ plyr                   1.8.9     2023-10-02 [2] CRAN (R 4.5.0)
+ png                    0.1-9     2026-03-15 [2] CRAN (R 4.5.3)
+ polyclip               1.10-7    2024-07-23 [2] CRAN (R 4.5.0)
+ progressr              1.0.0     2026-07-04 [2] CRAN (R 4.5.3)
+ promises               1.5.0     2025-11-01 [2] CRAN (R 4.5.2)
+ purrr                * 1.2.2     2026-04-10 [2] CRAN (R 4.5.3)
+ qs2                  * 0.4.0     2026-11-02 [1] CRAN (R 4.5.3)
+ R6                     2.6.1     2025-02-15 [2] CRAN (R 4.5.0)
+ rafalib                1.0.4     2025-04-08 [1] CRAN (R 4.5.3)
+ ragg                   1.5.2     2026-03-23 [2] CRAN (R 4.5.3)
+ RANN                   2.6.3     2026-08-24 [2] CRAN (R 4.5.3)
+ rappdirs               0.3.4     2026-01-17 [2] CRAN (R 4.5.2)
+ RColorBrewer           1.1-3     2022-04-03 [2] CRAN (R 4.5.0)
+ Rcpp                   1.1.2     2026-07-05 [2] CRAN (R 4.5.3)
+ RcppAnnoy              0.0.23    2026-01-12 [2] CRAN (R 4.5.2)
+ RcppHNSW               0.7.0     2026-05-26 [2] CRAN (R 4.5.3)
+ RcppParallel           6.2.1     2026-08-27 [2] CRAN (R 4.5.3)
+ RCurl                  1.98-1.20 2026-08-21 [2] CRAN (R 4.5.3)
+ readr                * 2.2.0     2026-02-19 [2] CRAN (R 4.5.2)
+ readxl               * 1.5.0     2026-05-16 [2] CRAN (R 4.5.3)
+ rematch2               2.1.2     2020-05-01 [2] CRAN (R 4.5.0)
+ reshape2               1.4.5     2025-11-12 [2] CRAN (R 4.5.2)
+ restfulr               0.0.17    2026-06-11 [2] CRAN (R 4.5.3)
+ reticulate             1.47.0    2026-09-03 [1] CRAN (R 4.5.3)
+ rjson                  0.2.23    2024-09-16 [2] CRAN (R 4.5.0)
+ rlang                  1.3.0     2026-07-05 [2] CRAN (R 4.5.3)
+ ROCR                   1.0-12    2026-01-23 [2] CRAN (R 4.5.2)
+ rprojroot              2.1.1     2025-08-26 [2] CRAN (R 4.5.1)
+ Rsamtools              2.26.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ RSpectra               0.16-2    2024-07-18 [2] CRAN (R 4.5.0)
+ RSQLite                3.53.3    2026-06-30 [2] CRAN (R 4.5.3)
+ rsvd                   1.0.5     2021-04-16 [2] CRAN (R 4.5.0)
+ rtracklayer            1.70.1    2025-12-22 [2] Bioconductor 3.22 (R 4.5.2)
+ Rtsne                  0.17      2023-12-07 [2] CRAN (R 4.5.0)
+ S4Arrays               1.10.1    2025-12-01 [2] Bioconductor 3.22 (R 4.5.2)
+ S4Vectors            * 0.49.1-1  2026-04-05 [2] Bioconductor 3.23 (R 4.5.3)
+ S7                     0.2.2     2026-04-22 [2] CRAN (R 4.5.3)
+ sass                   0.4.10    2025-04-11 [2] CRAN (R 4.5.0)
+ ScaledMatrix           1.18.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ scales                 1.4.0     2025-04-24 [2] CRAN (R 4.5.0)
+ scater                 1.38.1    2026-03-20 [2] Bioconductor 3.22 (R 4.5.3)
+ scattermore            1.2       2023-06-12 [2] CRAN (R 4.5.0)
+ scDotPlot            * 1.4.0     2025-10-30 [1] Bioconductor 3.22 (R 4.5.3)
+ scran                  1.38.1    2026-02-25 [2] Bioconductor 3.22 (R 4.5.2)
+ sctransform            0.4.3     2026-01-10 [2] CRAN (R 4.5.2)
+ scuttle                1.20.0    2025-10-30 [2] Bioconductor 3.22 (R 4.5.2)
+ Seqinfo              * 1.0.0     2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ sessioninfo          * 1.2.4     2026-06-04 [2] CRAN (R 4.5.3)
+ Seurat                 5.5.1     2026-06-26 [2] CRAN (R 4.5.3)
+ SeuratObject           5.4.0     2026-04-11 [2] CRAN (R 4.5.3)
+ shape                  1.4.6.1   2024-02-23 [2] CRAN (R 4.5.0)
+ shiny                  1.14.0    2026-06-21 [2] CRAN (R 4.5.3)
+ shinyWidgets           0.9.1     2026-03-09 [2] CRAN (R 4.5.3)
+ SingleCellExperiment * 1.32.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ sp                     2.2-3     2026-07-19 [2] CRAN (R 4.5.3)
+ spam                   2.11-4    2026-05-29 [2] CRAN (R 4.5.3)
+ SparseArray            1.10.10   2026-03-30 [2] Bioconductor 3.22 (R 4.5.3)
+ sparseMatrixStats      1.22.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ SpatialExperiment      1.20.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ spatialLIBD            1.25.2    2026-08-13 [1] Github (LieberInstitute/spatialLIBD@94b68c6)
+ spatstat.data          3.1-9     2025-10-18 [2] CRAN (R 4.5.1)
+ spatstat.explore       3.8-3     2026-09-23 [1] CRAN (R 4.5.3)
+ spatstat.geom          3.8-3     2026-09-18 [1] CRAN (R 4.5.3)
+ spatstat.random        3.5-2     2026-09-22 [1] CRAN (R 4.5.3)
+ spatstat.sparse        3.2-0     2026-05-21 [2] CRAN (R 4.5.3)
+ spatstat.univar        3.2-0     2026-05-18 [2] CRAN (R 4.5.3)
+ spatstat.utils         3.2-6     2026-11-06 [1] CRAN (R 4.5.3)
+ statmod                1.5.2     2026-05-17 [2] CRAN (R 4.5.3)
+ stringi                1.8.9     2026-08-04 [2] CRAN (R 4.5.3)
+ stringr              * 1.6.0     2025-11-04 [2] CRAN (R 4.5.2)
+ SummarizedExperiment * 1.40.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ survival               3.8-6     2026-01-16 [3] CRAN (R 4.5.3)
+ systemfonts            1.3.2     2026-03-05 [2] CRAN (R 4.5.3)
+ tensor                 1.5.1     2025-06-17 [2] CRAN (R 4.5.1)
+ textshaping            1.0.5     2026-03-06 [2] CRAN (R 4.5.3)
+ tibble               * 3.3.1     2026-01-11 [2] CRAN (R 4.5.2)
+ tidyr                * 1.3.2     2025-12-19 [2] CRAN (R 4.5.2)
+ tidyselect             1.2.1     2024-03-11 [2] CRAN (R 4.5.0)
+ tidytree               0.4.8     2026-07-02 [1] CRAN (R 4.5.3)
+ tidyverse            * 2.0.0     2023-02-22 [2] CRAN (R 4.5.0)
+ timechange             0.4.0     2026-01-29 [2] CRAN (R 4.5.2)
+ treeio                 1.34.0    2025-10-30 [1] Bioconductor 3.22 (R 4.5.3)
+ tzdb                   0.5.0     2025-03-15 [2] CRAN (R 4.5.0)
+ utf8                   1.2.6     2025-06-08 [2] CRAN (R 4.5.1)
+ uwot                   0.2.5     2026-08-29 [1] CRAN (R 4.5.3)
+ vctrs                  0.7.3     2026-04-11 [2] CRAN (R 4.5.3)
+ vipor                  0.4.7     2023-12-18 [2] CRAN (R 4.5.0)
+ viridis                0.6.5     2024-01-29 [2] CRAN (R 4.5.0)
+ viridisLite            0.4.3     2026-02-04 [2] CRAN (R 4.5.2)
+ vroom                  1.7.1     2026-03-31 [2] CRAN (R 4.5.3)
+ withr                  3.0.3     2026-06-19 [2] CRAN (R 4.5.3)
+ XML                    3.99-0.24 2026-08-21 [2] CRAN (R 4.5.3)
+ xtable                 1.8-8     2026-02-22 [2] CRAN (R 4.5.2)
+ XVector                0.50.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ yaml                   2.3.12    2025-12-10 [2] CRAN (R 4.5.2)
+ yulab.utils            0.2.5     2026-08-29 [1] CRAN (R 4.5.3)
+ zoo                    1.9-1     2026-09-25 [1] CRAN (R 4.5.3)
+
+ [1] /users/lhuuki/R/4.5.x
+ [2] /jhpce/shared/community/core/conda_R/4.5.x/R/lib64/R/site-library
+ [3] /jhpce/shared/community/core/conda_R/4.5.x/R/lib64/R/library
+ * ── Packages attached to the search path.
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+**** Job ends ****
+Tue Dec  1 11:26:09 AM EST 2026

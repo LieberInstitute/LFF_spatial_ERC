@@ -1,10 +1,10 @@
 **** Job starts ****
-Tue Sep 22 11:01:07 PM EDT 2026
+Tue Dec  1 02:55:24 PM EST 2026
 **** JHPCE info ****
 User: lhuuki
-Job id: 35869188
+Job id: 37717364
 Job name: 36_sn_subcluster_dotplot
-Node name: compute-140
+Node name: compute-119
 Task id: 
 Loading conda_R/4.5.x
 
@@ -164,7 +164,8 @@ The following object is masked from ‘package:rhdf5’:
 ✖ dplyr::slice()        masks IRanges::slice()
 ✖ tidyr::unpack()       masks Matrix::unpack()
 ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
-2026-09-22 23:01:21.71228 - Load HDF5 sce
+2026-12-01 14:55:40.49004 - Load HDF5 sce
+2026-12-01 14:55:47.516903 - Loaded sce
 Loading objects:
   ancestry_colors
   sex_colors
@@ -173,11 +174,13 @@ Loading objects:
   APOE_carrier_colors_dark
   sample_colors
   APOE_carrier_anc_colors
+2026-12-01 14:55:47.532985 - Section: Sex gene dot plot
 
 female   male 
      4     10 
 Saving 7 x 7 in image
 Saving 7 x 7 in image
+2026-12-01 14:56:02.018884 - Section: risk gene dot plot
 Rows: 23 Columns: 2
 ── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
@@ -191,6 +194,7 @@ Saving 7 x 7 in image
 Saving 7 x 7 in image
 Saving 7 x 7 in image
 Saving 7 x 7 in image
+2026-12-01 14:57:41.013235 - Section: lit marker dot plot
 Rows: 67 Columns: 5
 ── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
@@ -227,10 +231,11 @@ character(0)
 
  Astro  Macro  Micro    OPC  Oligo   Vasc  Excit  Inhib Neuron 
      7      4      7      7      5      6      8      9      3 
+2026-12-01 14:59:22.320277 - Section: Global Enrichment dot plot
 [1] cell_type_anno n             
 <0 rows> (or 0-length row.names)
-[1] ensembl        fdr            top            logFC          cell_type_anno
-<0 rows> (or 0-length row.names)
+  ensembl          fdr top    logFC cell_type_anno
+1   ATOH8 2.061585e-26   1 2.954298        Oligo.3
 
          Astro.1          Astro.2          Astro.3          Astro.4 
                1                1                1                1 
@@ -252,6 +257,7 @@ character(0)
                1                1                1                1 
          Vasc.PC        Vasc.VLMC 
                1                1 
+2026-12-01 15:00:32.319942 - Section: Mean Ratio dot plot
 Loading objects:
   marker_stats_MeanRatio
 # A tibble: 68 × 10
@@ -316,9 +322,454 @@ Loading objects:
                2                2                2                2 
 Inhib.Chandelier        Inhib.SST 
                2                2 
-Error in seq.default(zlim[1], zlim[2], length.out = length(colour) + 1L) : 
-  'from' must be a finite number
-Calls: scDotPlot ... <Anonymous> -> .heatmap_scale -> seq -> seq.default
-In addition: Warning message:
-In max(abs(x)) : no non-missing arguments to max; returning -Inf
-Execution halted
+2026-12-01 15:02:05.489031 - Section: Oligo Enrich genes
+2026-12-01 15:02:10.296223 - Section: MeanRatio dot plots
+Rows: 23 Columns: 10
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (6): gene, cellType.target, cellType.2nd, MeanRatio.anno, gene_ensembl, ...
+dbl (4): mean.target, mean.2nd, MeanRatio, MeanRatio.rank
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+
+Oligo.1 Oligo.2 Oligo.3 Oligo.5 
+     10      10       2       1 
+Saving 7 x 7 in image
+Saving 7 x 7 in image
+2026-12-01 15:02:52.031894 - Section: Oligo OPC marker genes
+# A tibble: 8 × 3
+  BroadCategory       Confidence     n
+  <chr>               <chr>      <int>
+1 Broad identity      High           1
+2 Broad identity      Medium         1
+3 Disease relevance   High           9
+4 Disease relevance   Low            2
+5 Disease relevance   Medium         5
+6 Maturation identity High           8
+7 Maturation identity Low           25
+8 Maturation identity Medium        14
+Loading objects:
+  Oligo_OPC_colors
+
+                  Pan-lineage                       AD risk 
+                            2                             7 
+Histocompatibility/Interferon     Immune/Disease-Associated 
+                            2                             5 
+                       Stress                        Mature 
+                            2                            11 
+                  Myelinating                  Newly Formed 
+                           13                             4 
+          Committed Precursor                           OPC 
+                            6                            13 
+2026-12-01 15:02:52.127937 - Subsection: OPC lineage genes
+Saving 7 x 7 in image
+Saving 7 x 7 in image
+Saving 7 x 7 in image
+Saving 7 x 7 in image
+Saving 7 x 7 in image
+Saving 7 x 7 in image
+Saving 7 x 7 in image
+Saving 7 x 7 in image
+2026-12-01 15:07:25.458499 - Subsection: Oligo disease associated genes
+Saving 7 x 6 in image
+Saving 7 x 6 in image
+Saving 7 x 6 in image
+Saving 7 x 6 in image
+2026-12-01 15:08:14.671175 - Subsection: Genes of interest (Bernie)
+[1] TRUE
+Saving 5 x 7 in image
+Saving 5 x 7 in image
+2026-12-01 15:08:23.960139 - Subsection: Oligo enrichment genes w/ OPC.5 outgroup
+New names:
+• `` -> `...1`
+Rows: 50 Columns: 11
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (4): model_type, test, gene, ensembl
+dbl (7): ...1, top, stat, pval, fdr, gene_index, logFC
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+
+Oligo.1 Oligo.2 Oligo.3 Oligo.4 Oligo.5 
+     10      10      10      10      10 
+Saving 5 x 7 in image
+Saving 5 x 7 in image
+2026-12-01 15:09:38.964234 - Subsection: Oligo markers in all cell types
+ [1] "ERBB4"     "GOLGA7"    "EMC10"     "OPALIN"    "ANK3"      "MTX2"     
+ [7] "LINC00609" "ITGAV"     "ZDHHC14"   "RASGRF2"   "GPM6A"     "KCNJ3"    
+[13] "KCND2"     "LINGO2"    "NTRK3"     "KCTD1"     "LAMA2"     "TSC22D3"  
+[19] "BIN1"      "LRIG3"     "ARHGEF3"   "ADGRF5"    "PRKCH"     "ABCG2"    
+[25] "ATP10A"   
+2026-12-01 15:11:27.680217 - Section: Oligo OPC gene list dotplots
+Rows: 6 Columns: 2
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (2): gene_name, anno
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+Rows: 12 Columns: 2
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (2): gene_name, anno
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+Rows: 20 Columns: 2
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (2): gene_name, anno
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+Rows: 53745 Columns: 12
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr  (2): feature, grp
+dbl (10): group, avgExpr, logFC, statistic, auc, pval, padj, pct_in, pct_out...
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+Joining with `by = join_by(grp)`
+Joining with `by = join_by(gene_name)`
+  Blanchard_Fig2c   Blanchard_Fig4a Blanchard_ExFig8a 
+               12                20                 6 
+$Blanchard_Fig2c
+[1] "/dcs05/lieber/marmaypag/LFF_spatialERC_LIBD4140/LFF_spatial_ERC/plots/04_snRNA-seq/36_sn_subcluster_dotplot/sn_subtype_OligoOPC5_dotplot_Blanchard_Fig2c_alt_colors.png"
+
+$Blanchard_Fig4a
+[1] "/dcs05/lieber/marmaypag/LFF_spatialERC_LIBD4140/LFF_spatial_ERC/plots/04_snRNA-seq/36_sn_subcluster_dotplot/sn_subtype_OligoOPC5_dotplot_Blanchard_Fig4a_alt_colors.png"
+
+$Blanchard_ExFig8a
+[1] "/dcs05/lieber/marmaypag/LFF_spatialERC_LIBD4140/LFF_spatial_ERC/plots/04_snRNA-seq/36_sn_subcluster_dotplot/sn_subtype_OligoOPC5_dotplot_Blanchard_ExFig8a_alt_colors.png"
+
+2026-12-01 15:12:38.443246 - Section: Inhib sub-types
+# A tibble: 9 × 5
+  gene_name cell_type     n_studies studies                      cell_type_broad
+  <chr>     <chr>             <dbl> <chr>                        <fct>          
+1 GAD1      Inhib                 3 Leng et al.,Davila-Velderra… Inhib          
+2 GAD2      Inhib                 2 Leng et al., Li et al. 2025  Inhib          
+3 CHODL     Inhib-subtype         1 Keri                         Inhib          
+4 CORT      Inhib-subtype         1 Keri                         Inhib          
+5 KIT       Inhib-subtype         1 Keri                         Inhib          
+6 LAMP5     Inhib-subtype         1 Davila-Velderrain et al.     Inhib          
+7 PVALB     Inhib-subtype         1 Davila-Velderrain et al.     Inhib          
+8 SST       Inhib-subtype         1 Davila-Velderrain et al.     Inhib          
+9 VIP       Inhib-subtype         1 Davila-Velderrain et al.     Inhib          
+2026-12-01 15:13:25.206972 - Section: Excit subtypes
+Rows: 24 Columns: 4
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (4): gene, annotation, source, context
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+# A tibble: 10 × 2
+   annotation            n
+   <chr>             <int>
+ 1 Deep layer (L5/6)     3
+ 2 L2 CALB1+             2
+ 3 L2 RELN+              4
+ 4 L5/6 NP               2
+ 5 L5a/Va output         3
+ 6 L5b/Vb feedback       1
+ 7 L6 CT                 3
+ 8 L6b subplate          2
+ 9 Pan-excitatory        1
+10 Upper layer           3
+
+Deep layer (L5/6)         L2 CALB1+          L2 RELN+           L5/6 NP 
+                3                 2                 4                 2 
+    L5a/Va output   L5b/Vb feedback             L6 CT      L6b subplate 
+                3                 1                 3                 2 
+   Pan-excitatory       Upper layer 
+                1                 3 
+Saving 5 x 7 in image
+Saving 5 x 7 in image
+Saving 5 x 7 in image
+Saving 5 x 7 in image
+2026-12-01 15:14:45.055192 - Section: Micro sub-types
+# A tibble: 11 × 5
+   gene_name cell_type n_studies studies                         cell_type_broad
+   <chr>     <chr>         <dbl> <chr>                           <fct>          
+ 1 CCR2      Macro             1 Wei et al. 2023                 Macro          
+ 2 CD68      Macro             1 Wei et al. 2023                 Macro          
+ 3 CD9       Macro             1 Wei et al. 2023                 Macro          
+ 4 TREM2     Macro             1 Wei et al. 2023                 Macro          
+ 5 C1QB      Micro             1 Grubman et al.                  Micro          
+ 6 C3        Micro             1 Li et al. 2025                  Micro          
+ 7 CD74      Micro             2 Leng et al., Li et al. 2025     Micro          
+ 8 CSF1R     Micro             3 Grubman et al.,Davila-Velderra… Micro          
+ 9 CX3CR1    Micro             2 Grubman et al.,Leng et al.      Micro          
+10 HLA-DRA   Micro             1 Grubman et al.                  Micro          
+11 PTPRC     Micro             1 Grant-Peters Notes              Micro          
+2026-12-01 15:15:09.56343 - Section: Astro sub-types
+# A tibble: 7 × 5
+  gene_name cell_type n_studies studies                          cell_type_broad
+  <chr>     <chr>         <dbl> <chr>                            <fct>          
+1 ALDH1L1   Astro             1 Li et al. 2025                   Astro          
+2 APOE      Astro             1 Grant-Peters Notes               Astro          
+3 AQP4      Astro             3 Grubman et al.,Davila-Velderrai… Astro          
+4 AQP5      Astro             1 Leng et al.                      Astro          
+5 GFAP      Astro             1 Li et al. 2025                   Astro          
+6 GJA1      Astro             1 Li et al. 2025                   Astro          
+7 SLC1A2    Astro             2 Grubman et al.,Leng et al.       Astro          
+
+               AD_risk                Fibrous           Protoplasmic 
+                     5                      4                      2 
+reactive_downregulated   reactive_upregulated       Siletti_cortical 
+                     8                      5                      3 
+Rows: 45 Columns: 9
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (8): gene, subtype, expected_astrocyte_expression, contamination_risk, a...
+dbl (1): priority_tier
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+# A tibble: 5 × 8
+  gene   subtype expected_astrocyte_expre…¹ contamination_risk astrocyte_subtype
+  <chr>  <chr>   <chr>                      <chr>              <chr>            
+1 GFAP   Astro.1 high                       none               interlaminar ast…
+2 AQP4   Astro.2 medium                     none               varicose project…
+3 CD44   Astro.2 medium                     none               varicose project…
+4 SLC1A2 Astro.4 high                       none               perivascular ast…
+5 SLC1A3 Astro.4 high                       none               perivascular ast…
+# ℹ abbreviated name: ¹​expected_astrocyte_expression
+# ℹ 3 more variables: priority_tier <dbl>, notes <chr>,
+#   ERC_spatial_context <chr>
+# A tibble: 43 × 8
+   gene    subtype expected_astrocyte_exp…¹ contamination_risk astrocyte_subtype
+   <chr>   <chr>   <chr>                    <chr>              <chr>            
+ 1 GFAP    Astro.1 high                     none               interlaminar ast…
+ 2 S100B   Astro.1 high                     none               interlaminar ast…
+ 3 NRG1    Astro.1 low                      none               interlaminar ast…
+ 4 GPC4    Astro.1 medium                   none               interlaminar ast…
+ 5 GPC6    Astro.1 low                      none               interlaminar ast…
+ 6 SPARC   Astro.1 medium                   none               interlaminar ast…
+ 7 ALDH1L1 Astro.1 high                     none               pan-astrocyte    
+ 8 AQP4    Astro.2 medium                   none               varicose project…
+ 9 CD44    Astro.2 medium                   none               varicose project…
+10 DTNA    Astro.2 medium                   none               varicose project…
+# ℹ 33 more rows
+# ℹ abbreviated name: ¹​expected_astrocyte_expression
+# ℹ 3 more variables: priority_tier <dbl>, notes <chr>,
+#   ERC_spatial_context <chr>
+Saving 7 x 7 in image
+Saving 7 x 7 in image
+Saving 7 x 7 in image
+Saving 7 x 7 in image
+[1] TRUE
+[1]  TRUE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE  TRUE
+Saving 7 x 7 in image
+Saving 7 x 7 in image
+[1] "Reproducibility information:"
+[1] "2026-12-01 15:17:52 EST"
+    user   system  elapsed 
+1210.770   21.065 1346.538 
+─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
+ setting  value
+ version  R version 4.5.3 Patched (2026-03-11 r90451)
+ os       Rocky Linux 9.4 (Blue Onyx)
+ system   x86_64, linux-gnu
+ ui       X11
+ language (EN)
+ collate  en_US.UTF-8
+ ctype    en_US.UTF-8
+ tz       US/Eastern
+ date     2026-12-01
+ pandoc   3.7.0.1 @ /jhpce/shared/community/core/conda_R/4.5.x/bin/pandoc
+ quarto   NA
+
+─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+ package              * version  date (UTC) lib source
+ abind                * 1.4-8    2024-09-12 [2] CRAN (R 4.5.0)
+ AnnotationDbi          1.72.0   2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ ape                    5.8-1    2024-12-16 [1] CRAN (R 4.5.3)
+ aplot                  0.3.2    2026-09-22 [1] CRAN (R 4.5.3)
+ beachmat               2.26.0   2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ beeswarm               0.4.0    2021-06-01 [2] CRAN (R 4.5.0)
+ Biobase              * 2.70.0   2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ BiocGenerics         * 0.56.0   2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ BiocNeighbors          2.4.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ BiocParallel           1.44.0   2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ BiocSingular           1.26.1   2025-11-17 [2] Bioconductor 3.22 (R 4.5.2)
+ Biostrings             2.78.0   2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ bit                    4.6.0    2025-03-06 [2] CRAN (R 4.5.0)
+ bit64                  4.8.4    2026-08-20 [2] CRAN (R 4.5.3)
+ blob                   1.3.0    2026-01-14 [2] CRAN (R 4.5.2)
+ cachem                 1.1.0    2024-05-16 [2] CRAN (R 4.5.0)
+ cellranger             1.1.0    2016-07-27 [2] CRAN (R 4.5.0)
+ cli                    3.6.6    2026-04-09 [2] CRAN (R 4.5.3)
+ cluster                2.1.8.2  2026-02-05 [3] CRAN (R 4.5.3)
+ codetools              0.2-20   2024-03-31 [3] CRAN (R 4.5.3)
+ cowplot                1.2.0    2025-07-07 [2] CRAN (R 4.5.1)
+ crayon                 1.5.3    2024-06-20 [2] CRAN (R 4.5.0)
+ data.table             1.18.6.1 2026-08-24 [2] CRAN (R 4.5.3)
+ DBI                    1.3.0    2026-02-25 [2] CRAN (R 4.5.2)
+ DelayedArray         * 0.36.1   2026-03-31 [2] Bioconductor 3.22 (R 4.5.3)
+ deldir                 2.0-4    2024-02-28 [2] CRAN (R 4.5.0)
+ dichromat              2.0-1    2026-07-22 [2] CRAN (R 4.5.3)
+ digest                 0.6.39   2025-11-19 [2] CRAN (R 4.5.2)
+ dotCall64              1.2      2024-10-04 [2] CRAN (R 4.5.0)
+ dplyr                * 1.2.1    2026-04-03 [2] CRAN (R 4.5.3)
+ farver                 2.1.2    2024-05-13 [2] CRAN (R 4.5.0)
+ fastDummies            1.7.6    2026-04-22 [2] CRAN (R 4.5.3)
+ fastmap                1.2.0    2024-05-15 [2] CRAN (R 4.5.0)
+ fitdistrplus           1.2-6    2026-01-24 [2] CRAN (R 4.5.2)
+ fontBitstreamVera      0.1.1    2017-02-01 [1] CRAN (R 4.5.3)
+ fontLiberation         0.1.0    2016-10-15 [1] CRAN (R 4.5.3)
+ fontquiver             0.2.1    2017-02-01 [1] CRAN (R 4.5.3)
+ forcats              * 1.0.1    2025-09-25 [2] CRAN (R 4.5.1)
+ fs                     2.1.0    2026-04-18 [2] CRAN (R 4.5.3)
+ future                 1.82.0   2026-11-02 [1] CRAN (R 4.5.3)
+ future.apply           1.20.2   2026-02-20 [2] CRAN (R 4.5.2)
+ gdtools                0.5.3    2026-11-05 [1] CRAN (R 4.5.3)
+ generics             * 0.1.4    2025-05-09 [2] CRAN (R 4.5.0)
+ GenomicRanges        * 1.62.1   2025-12-08 [2] Bioconductor 3.22 (R 4.5.2)
+ ggbeeswarm             0.7.3    2025-11-29 [2] CRAN (R 4.5.2)
+ ggfun                  0.2.2    2026-10-09 [1] CRAN (R 4.5.3)
+ ggiraph                0.9.6    2026-02-21 [1] CRAN (R 4.5.3)
+ ggplot2              * 4.0.3    2026-04-22 [2] CRAN (R 4.5.3)
+ ggplotify              0.1.4    2026-10-12 [1] CRAN (R 4.5.3)
+ ggrepel                0.9.8    2026-03-17 [2] CRAN (R 4.5.3)
+ ggridges               0.5.7    2025-08-27 [2] CRAN (R 4.5.1)
+ ggsci                  5.2.0    2026-07-30 [2] CRAN (R 4.5.3)
+ ggtree                 4.0.5    2026-03-17 [1] Bioconductor 3.22 (R 4.5.3)
+ globals                0.19.1   2026-03-13 [2] CRAN (R 4.5.3)
+ glue                   1.8.1    2026-04-17 [2] CRAN (R 4.5.3)
+ goftest                1.2-3    2021-10-07 [2] CRAN (R 4.5.0)
+ gridExtra              2.3.1    2026-06-25 [2] CRAN (R 4.5.3)
+ gridGraphics           0.5-1    2020-12-13 [1] CRAN (R 4.5.3)
+ gtable                 0.3.6    2024-10-25 [2] CRAN (R 4.5.0)
+ h5mread              * 1.2.1    2025-11-25 [2] Bioconductor 3.22 (R 4.5.2)
+ HDF5Array            * 1.38.0   2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ here                 * 1.0.2    2025-09-15 [2] CRAN (R 4.5.1)
+ hms                    1.1.4    2025-10-17 [2] CRAN (R 4.5.1)
+ htmltools              0.5.9    2025-12-04 [2] CRAN (R 4.5.2)
+ htmlwidgets            1.6.4    2023-12-06 [2] CRAN (R 4.5.0)
+ httpuv                 1.6.17   2026-03-18 [2] CRAN (R 4.5.3)
+ httr                   1.4.9    2026-09-01 [1] CRAN (R 4.5.3)
+ ica                    1.0-3    2022-07-08 [2] CRAN (R 4.5.0)
+ igraph                 2.3.3    2026-06-26 [2] CRAN (R 4.5.3)
+ IRanges              * 2.44.0   2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ irlba                  2.3.7    2026-01-30 [2] CRAN (R 4.5.2)
+ jsonlite               2.0.0    2025-03-27 [2] CRAN (R 4.5.0)
+ KEGGREST               1.50.0   2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ KernSmooth             2.23-26  2025-01-01 [3] CRAN (R 4.5.3)
+ labeling               0.4.3    2023-08-29 [2] CRAN (R 4.5.0)
+ later                  1.4.8    2026-03-05 [2] CRAN (R 4.5.3)
+ lattice                0.22-9   2026-02-09 [3] CRAN (R 4.5.3)
+ lazyeval               0.2.3    2026-04-04 [2] CRAN (R 4.5.3)
+ lifecycle              1.0.5    2026-01-08 [2] CRAN (R 4.5.2)
+ listenv                1.0.0    2026-06-22 [2] CRAN (R 4.5.3)
+ lmtest                 0.9-40   2022-03-21 [2] CRAN (R 4.5.0)
+ lubridate            * 1.9.5    2026-02-04 [2] CRAN (R 4.5.2)
+ magrittr               2.0.5    2026-04-04 [2] CRAN (R 4.5.3)
+ MASS                   7.3-65   2025-02-28 [3] CRAN (R 4.5.3)
+ Matrix               * 1.7-4    2025-08-28 [3] CRAN (R 4.5.3)
+ MatrixGenerics       * 1.22.0   2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ matrixStats          * 1.5.0    2025-01-07 [2] CRAN (R 4.5.0)
+ memoise                2.0.1    2021-11-26 [2] CRAN (R 4.5.0)
+ mime                   0.13     2025-03-17 [2] CRAN (R 4.5.0)
+ miniUI                 0.1.2    2025-04-17 [2] CRAN (R 4.5.0)
+ nlme                   3.1-168  2025-03-31 [3] CRAN (R 4.5.3)
+ otel                   0.2.0    2025-08-29 [2] CRAN (R 4.5.2)
+ parallelly             1.48.0   2026-06-29 [2] CRAN (R 4.5.3)
+ patchwork              1.3.2    2025-08-25 [2] CRAN (R 4.5.1)
+ pbapply                1.7-5    2026-09-01 [1] CRAN (R 4.5.3)
+ pillar                 1.11.1   2025-09-17 [2] CRAN (R 4.5.1)
+ pkgconfig              2.0.3    2019-09-22 [2] CRAN (R 4.5.0)
+ plotly                 4.12.1   2026-07-22 [2] CRAN (R 4.5.3)
+ plyr                   1.8.9    2023-10-02 [2] CRAN (R 4.5.0)
+ png                    0.1-9    2026-03-15 [2] CRAN (R 4.5.3)
+ polyclip               1.10-7   2024-07-23 [2] CRAN (R 4.5.0)
+ progressr              1.0.0    2026-07-04 [2] CRAN (R 4.5.3)
+ promises               1.5.0    2025-11-01 [2] CRAN (R 4.5.2)
+ purrr                * 1.2.2    2026-04-10 [2] CRAN (R 4.5.3)
+ R6                     2.6.1    2025-02-15 [2] CRAN (R 4.5.0)
+ ragg                   1.5.2    2026-03-23 [2] CRAN (R 4.5.3)
+ RANN                   2.6.3    2026-08-24 [2] CRAN (R 4.5.3)
+ rappdirs               0.3.4    2026-01-17 [2] CRAN (R 4.5.2)
+ RColorBrewer           1.1-3    2022-04-03 [2] CRAN (R 4.5.0)
+ Rcpp                   1.1.2    2026-07-05 [2] CRAN (R 4.5.3)
+ RcppAnnoy              0.0.23   2026-01-12 [2] CRAN (R 4.5.2)
+ RcppHNSW               0.7.0    2026-05-26 [2] CRAN (R 4.5.3)
+ readr                * 2.2.0    2026-02-19 [2] CRAN (R 4.5.2)
+ readxl               * 1.5.0    2026-05-16 [2] CRAN (R 4.5.3)
+ reshape2               1.4.5    2025-11-12 [2] CRAN (R 4.5.2)
+ reticulate             1.47.0   2026-09-03 [1] CRAN (R 4.5.3)
+ rhdf5                * 2.54.1   2025-12-04 [2] Bioconductor 3.22 (R 4.5.2)
+ rhdf5filters           1.22.0   2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ Rhdf5lib               1.32.0   2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ rlang                  1.3.0    2026-07-05 [2] CRAN (R 4.5.3)
+ ROCR                   1.0-12   2026-01-23 [2] CRAN (R 4.5.2)
+ rprojroot              2.1.1    2025-08-26 [2] CRAN (R 4.5.1)
+ RSpectra               0.16-2   2024-07-18 [2] CRAN (R 4.5.0)
+ RSQLite                3.53.3   2026-06-30 [2] CRAN (R 4.5.3)
+ rsvd                   1.0.5    2021-04-16 [2] CRAN (R 4.5.0)
+ Rtsne                  0.17     2023-12-07 [2] CRAN (R 4.5.0)
+ S4Arrays             * 1.10.1   2025-12-01 [2] Bioconductor 3.22 (R 4.5.2)
+ S4Vectors            * 0.49.1-1 2026-04-05 [2] Bioconductor 3.23 (R 4.5.3)
+ S7                     0.2.2    2026-04-22 [2] CRAN (R 4.5.3)
+ ScaledMatrix           1.18.0   2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ scales                 1.4.0    2025-04-24 [2] CRAN (R 4.5.0)
+ scater                 1.38.1   2026-03-20 [2] Bioconductor 3.22 (R 4.5.3)
+ scattermore            1.2      2023-06-12 [2] CRAN (R 4.5.0)
+ scDotPlot            * 1.4.0    2025-10-30 [1] Bioconductor 3.22 (R 4.5.3)
+ sctransform            0.4.3    2026-01-10 [2] CRAN (R 4.5.2)
+ scuttle                1.20.0   2025-10-30 [2] Bioconductor 3.22 (R 4.5.2)
+ Seqinfo              * 1.0.0    2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ sessioninfo          * 1.2.4    2026-06-04 [2] CRAN (R 4.5.3)
+ Seurat                 5.5.1    2026-06-26 [2] CRAN (R 4.5.3)
+ SeuratObject           5.4.0    2026-04-11 [2] CRAN (R 4.5.3)
+ shiny                  1.14.0   2026-06-21 [2] CRAN (R 4.5.3)
+ SingleCellExperiment * 1.32.0   2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ sp                     2.2-3    2026-07-19 [2] CRAN (R 4.5.3)
+ spam                   2.11-4   2026-05-29 [2] CRAN (R 4.5.3)
+ SparseArray          * 1.10.10  2026-03-30 [2] Bioconductor 3.22 (R 4.5.3)
+ spatstat.data          3.1-9    2025-10-18 [2] CRAN (R 4.5.1)
+ spatstat.explore       3.8-3    2026-09-23 [1] CRAN (R 4.5.3)
+ spatstat.geom          3.8-3    2026-09-18 [1] CRAN (R 4.5.3)
+ spatstat.random        3.5-2    2026-09-22 [1] CRAN (R 4.5.3)
+ spatstat.sparse        3.2-0    2026-05-21 [2] CRAN (R 4.5.3)
+ spatstat.univar        3.2-0    2026-05-18 [2] CRAN (R 4.5.3)
+ spatstat.utils         3.2-6    2026-11-06 [1] CRAN (R 4.5.3)
+ stringi                1.8.9    2026-08-04 [2] CRAN (R 4.5.3)
+ stringr              * 1.6.0    2025-11-04 [2] CRAN (R 4.5.2)
+ SummarizedExperiment * 1.40.0   2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ survival               3.8-6    2026-01-16 [3] CRAN (R 4.5.3)
+ systemfonts            1.3.2    2026-03-05 [2] CRAN (R 4.5.3)
+ tensor                 1.5.1    2025-06-17 [2] CRAN (R 4.5.1)
+ textshaping            1.0.5    2026-03-06 [2] CRAN (R 4.5.3)
+ tibble               * 3.3.1    2026-01-11 [2] CRAN (R 4.5.2)
+ tidyr                * 1.3.2    2025-12-19 [2] CRAN (R 4.5.2)
+ tidyselect             1.2.1    2024-03-11 [2] CRAN (R 4.5.0)
+ tidytree               0.4.8    2026-07-02 [1] CRAN (R 4.5.3)
+ tidyverse            * 2.0.0    2023-02-22 [2] CRAN (R 4.5.0)
+ timechange             0.4.0    2026-01-29 [2] CRAN (R 4.5.2)
+ treeio                 1.34.0   2025-10-30 [1] Bioconductor 3.22 (R 4.5.3)
+ tzdb                   0.5.0    2025-03-15 [2] CRAN (R 4.5.0)
+ utf8                   1.2.6    2025-06-08 [2] CRAN (R 4.5.1)
+ uwot                   0.2.5    2026-08-29 [1] CRAN (R 4.5.3)
+ vctrs                  0.7.3    2026-04-11 [2] CRAN (R 4.5.3)
+ vipor                  0.4.7    2023-12-18 [2] CRAN (R 4.5.0)
+ viridis                0.6.5    2024-01-29 [2] CRAN (R 4.5.0)
+ viridisLite            0.4.3    2026-02-04 [2] CRAN (R 4.5.2)
+ vroom                  1.7.1    2026-03-31 [2] CRAN (R 4.5.3)
+ withr                  3.0.3    2026-06-19 [2] CRAN (R 4.5.3)
+ xtable                 1.8-8    2026-02-22 [2] CRAN (R 4.5.2)
+ XVector                0.50.0   2025-10-29 [2] Bioconductor 3.22 (R 4.5.2)
+ yulab.utils            0.2.5    2026-08-29 [1] CRAN (R 4.5.3)
+ zoo                    1.9-1    2026-09-25 [1] CRAN (R 4.5.3)
+
+ [1] /users/lhuuki/R/4.5.x
+ [2] /jhpce/shared/community/core/conda_R/4.5.x/R/lib64/R/site-library
+ [3] /jhpce/shared/community/core/conda_R/4.5.x/R/lib64/R/library
+ * ── Packages attached to the search path.
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+**** Job ends ****
+Tue Dec  1 03:17:52 PM EST 2026

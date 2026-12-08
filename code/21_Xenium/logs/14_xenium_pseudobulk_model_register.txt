@@ -1,10 +1,10 @@
 **** Job starts ****
-Thu Aug 27 06:29:15 PM EDT 2026
+Mon Nov 16 04:53:12 PM EST 2026
 **** JHPCE info ****
 User: lhuuki
-Job id: 35329121
+Job id: 37105881
 Job name: 14_xenium_pseudobulk_model_register
-Node name: compute-105
+Node name: compute-176
 Task id: 
 Loading conda_R/4.5.x
 
@@ -123,8 +123,8 @@ The following objects are masked from ‘package:matrixStats’:
 ✖ lubridate::second<-() masks S4Vectors::second<-()
 ✖ dplyr::slice()        masks IRanges::slice()
 ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
-qs2 0.2.2
-2026-08-27 18:29:40.46481 - load data from: spe_xenium_bansky.qs2
+qs2 0.4.0
+2026-11-16 16:53:31.903573 - load data from: spe_xenium_bansky.qs2
 class: SpatialExperiment 
 dim: 366 447183 
 metadata(19): Samples Samples ... region_colors SpX_colors
@@ -133,28 +133,28 @@ rownames(366): AATK ABCA8 ... ZDHHC11 ZDHHC23
 rowData names(9): gene_id gene_name ... subsets_any_neg subsets_GEX
 colnames(447183): Br1039_aaaaabke-1 Br1039_aaaaepee-1 ...
   Br5854_oiphphbd-1 Br5854_ojaapmlh-1
-colData names(82): Sample Barcode ... cell_type_broad region
+colData names(83): Sample Barcode ... cell_type_class region
 reducedDimNames(6): PCA TSNE ... HARMONY UMAP_HARMONY
 mainExpName: NULL
 altExpNames(0):
 spatialCoords names(2) : x_centroid y_centroid
 imgData names(1): sample_id
 ncells: 447183
-2026-08-27 18:30:33.859303 - Running Spatial Registration on: xSpD
-2026-08-27 18:30:34.278366 make pseudobulk object
-2026-08-27 18:30:49.23314 dropping 0 pseudo-bulked samples that are below 'min_ncells'.
-2026-08-27 18:30:49.354059 drop lowly expressed genes
-2026-08-27 18:30:49.593382 normalize expression
-2026-08-27 18:30:49.948182 saving sce_pseudo to /dcs05/lieber/marmaypag/LFF_spatialERC_LIBD4140/LFF_spatial_ERC/processed-data/21_Xenium/14_xenium_pseudobulk_model_register/spe_xenium_pseudobulk-xSpD.rds
-2026-08-27 18:30:50.063155 create model matrix
-2026-08-27 18:30:50.26341 run duplicateCorrelation()
-2026-08-27 18:30:51.242638 The estimated correlation is: 0.317469137706628
-2026-08-27 18:30:51.246835 computing enrichment statistics
-2026-08-27 18:30:53.826907 extract and reformat enrichment results
-2026-08-27 18:30:53.862772 running the baseline pairwise model
-2026-08-27 18:30:53.896345 computing pairwise statistics
-2026-08-27 18:30:54.147945 computing F-statistics
-2026-08-27 18:30:54.211446 - Saving Data
+2026-11-16 16:54:36.522784 - Running Spatial Registration on: xSpD
+2026-11-16 16:54:36.901838 make pseudobulk object
+2026-11-16 16:54:46.778898 dropping 0 pseudo-bulked samples that are below 'min_ncells'.
+2026-11-16 16:54:46.854166 drop lowly expressed genes
+2026-11-16 16:54:46.991295 normalize expression
+2026-11-16 16:54:47.190502 saving sce_pseudo to /dcs05/lieber/marmaypag/LFF_spatialERC_LIBD4140/LFF_spatial_ERC/processed-data/21_Xenium/14_xenium_pseudobulk_model_register/spe_xenium_pseudobulk-xSpD.rds
+2026-11-16 16:54:47.292282 create model matrix
+2026-11-16 16:54:47.393456 run duplicateCorrelation()
+2026-11-16 16:54:47.906413 The estimated correlation is: 0.317469137706628
+2026-11-16 16:54:47.909558 computing enrichment statistics
+2026-11-16 16:54:49.253487 extract and reformat enrichment results
+2026-11-16 16:54:49.276226 running the baseline pairwise model
+2026-11-16 16:54:49.29527 computing pairwise statistics
+2026-11-16 16:54:49.437191 computing F-statistics
+2026-11-16 16:54:49.479745 - Saving Data
 class: SpatialExperiment 
 dim: 366 176 
 metadata(19): Samples Samples ... region_colors SpX_colors
@@ -164,7 +164,7 @@ rownames(366): ENSG00000181409 ENSG00000141338 ... ENSG00000188818
 rowData names(9): gene_id gene_name ... subsets_any_neg subsets_GEX
 colnames(176): Br1039_xVasc_mural Br1556_xVasc_mural ... Br6098_xWMd
   Br6538_xWMd
-colData names(87): Sample Barcode ... ncells pseudo_sum_umi
+colData names(88): Sample Barcode ... ncells pseudo_sum_umi
 reducedDimNames(6): PCA TSNE ... HARMONY UMAP_HARMONY
 mainExpName: NULL
 altExpNames(0):
@@ -175,17 +175,5 @@ Loading objects:
 null device 
           1 
 [[1]]
-
-[[2]]
-
-[[3]]
-
-[[4]]
-
-[[5]]
-
-[[6]]
-
-[[7]]
-/var/spool/slurm/d/job35329121/slurm_script: line 31: 2558732 Killed                  Rscript 14_xenium_pseudobulk_model_register.R --var xSpD
-slurmstepd: error: Detected 1 oom-kill event(s) in StepId=35329121.batch. Some of your processes may have been killed by the cgroup out-of-memory handler.
+/var/spool/slurm/d/job37105881/slurm_script: line 31: 2283447 Killed                  Rscript 14_xenium_pseudobulk_model_register.R --var xSpD
+slurmstepd: error: Detected 1 oom-kill event(s) in StepId=37105881.batch. Some of your processes may have been killed by the cgroup out-of-memory handler.
