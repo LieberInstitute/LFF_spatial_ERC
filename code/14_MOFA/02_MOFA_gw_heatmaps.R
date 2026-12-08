@@ -11,10 +11,14 @@ library("getopt")
 
 # Import command-line parameters
 scec <- matrix(
-    c("datatype", "d", "1", "character", "Data type"),
+    c("datatype", "d", "1", "character", "Data type",
+      "z_cutoff", "z", "1", "double", "Signature cutoff for absolute within-view z-score (default 1.96)"),
     ncol = 5, byrow = TRUE
 )
 opt <- getopt(scec)
+if (is.null(opt$z_cutoff)) opt$z_cutoff <- 1.96
+stopifnot(length(opt$z_cutoff) == 1L, is.finite(opt$z_cutoff), opt$z_cutoff > 0)
+stopifnot(length(opt$datatype) == 1L, opt$datatype %in% c("sn_broad", "sn_fine"))
 
 ## test 
 # opt$datatype = "sn_broad"
@@ -52,6 +56,73 @@ gene_weights <- readRDS(here("processed-data", "14_MOFA", "01_MOFA", opt$datatyp
 head(gene_weights[[1]])
 table(gene_weights[[1]]$ctype)
                 
+#### Reusable factor signatures ####
+## Match the within-view standardization in MFA_LC-ERC_pilot,
+## commit 47d60a0, code/01_main_analysis/07_gene_weights.R, lines 86-106.
+## Compute across ALL modeled genes separately for every factor and view,
+## before subsetting views or mapping identifiers. Keep raw value unchanged.
+## |z| > 1.96 is a descriptive selection threshold, NOT a gene-level p/FDR.
+## Direction refers to the centered weight; factor signs are model-dependent.
+weight_zscore <- function(x) {
+    ok <- is.finite(x)
+    out <- rep(NA_real_, length(x))
+    if (sum(ok) < 2L) return(out)
+    spread <- sd(x[ok])
+    if (!is.finite(spread) || spread == 0) return(out)
+    out[ok] <- (x[ok] - mean(x[ok])) / spread
+    out
+}
+
+signature_weights <- bind_rows(gene_weights, .id = "Factor") |>
+    mutate(ctype = as.character(ctype))
+stopifnot(!anyNA(signature_weights$ctype), !anyNA(signature_weights$feature),
+          !anyDuplicated(signature_weights[c("Factor", "ctype", "feature")]))
+signature_weights <- signature_weights |>
+    group_by(Factor, ctype) |>
+    mutate(weight_z = weight_zscore(value)) |>
+    ungroup() |>
+    mutate(z_cutoff = opt$z_cutoff,
+           signature_direction = case_when(
+               weight_z > opt$z_cutoff ~ "positive",
+               weight_z < -opt$z_cutoff ~ "negative",
+               TRUE ~ NA_character_
+           ))
+
+signature_genes <- signature_weights |>
+    filter(!is.na(signature_direction)) |>
+    arrange(Factor, ctype, signature_direction, desc(abs(weight_z)))
+
+## Include zero-sized signatures in the counts and reusable lists.
+signature_counts <- signature_weights |>
+    group_by(Factor, ctype) |>
+    summarise(n_modeled = n(), n_scored = sum(is.finite(weight_z)),
+              positive = sum(signature_direction == "positive", na.rm = TRUE),
+              negative = sum(signature_direction == "negative", na.rm = TRUE),
+              .groups = "drop") |>
+    mutate(z_cutoff = opt$z_cutoff)
+
+## Nested Factor -> view -> positive/negative ENSEMBL vectors, plus the
+## matching finite-weight modeled-gene universe for external enrichment.
+## Example after readRDS(): x$gene_sets$Factor4$Oligo.3$positive and
+## x$universes$Factor4$Oligo.3. For a panel-limited external experiment,
+## intersect BOTH the signature and universe with the genes tested there.
+signature_sets <- lapply(split(signature_weights, signature_weights$Factor), function(f) {
+    lapply(split(f, f$ctype), function(v) {
+        list(positive = unique(v$feature[which(v$signature_direction == "positive")]),
+             negative = unique(v$feature[which(v$signature_direction == "negative")]))
+    })
+})
+signature_universes <- lapply(split(signature_weights, signature_weights$Factor), function(f) {
+    lapply(split(f, f$ctype), function(v) unique(v$feature[is.finite(v$value)]))
+})
+saveRDS(list(z_cutoff = opt$z_cutoff,
+             method = "(weight - mean(weight)) / sd(weight), within factor and view; strict |z| > cutoff",
+             id_type = "ENSEMBL", weights = signature_weights,
+             gene_sets = signature_sets, universes = signature_universes),
+        here(data_dir, sprintf("MOFA_factor_signatures_%s.rds", opt$datatype)))
+write_csv(signature_genes, here(data_dir, sprintf("MOFA_signature_genes_%s.csv", opt$datatype)))
+write_csv(signature_counts, here(data_dir, sprintf("MOFA_signature_counts_%s.csv", opt$datatype)))
+
 gene_weights <- map(gene_weights, ~.x |>
                             mutate(ctype = factor(ctype, levels = cluster_levels)))
 
@@ -66,6 +137,15 @@ if(opt$datatype == "sn_broad"){
     my_views <- c("Oligo","WM")
 } else if(opt$datatype == "sn_fine"){
     my_views <- c("Oligo.3", "Oligo.4", "Oligo.5", "Excit.L2_5.RELN", "vWMd", "vWMpv")
+}
+
+## Historical broad-model outputs can carry older spatial-domain labels.
+## Signatures above preserve the model labels; fail clearly before plotting
+## rather than silently dropping an unavailable selected view.
+missing_views <- setdiff(my_views, names(signature_sets$Factor4))
+if (length(missing_views)) {
+    stop("Selected views absent from saved model: ", paste(missing_views, collapse = ", "),
+         ". Signature exports were saved; align model/view labels before plotting or GO.")
 }
 
 ## Established anchor genes from the Visium carrier DGE analysis - the vL5a
@@ -286,78 +366,82 @@ scatter_logFC_v_Factor4 <- dge_data |>
 
 ggsave(scatter_logFC_v_Factor4, filename = here(plot_dir, "scatter_logFC_v_Factor4.png"))
 
-#### GO on top genes ####
+#### GO on z-score signatures ####
 library("org.Hs.eg.db")
 library("clusterProfiler")
-
-entrez_search <- bitr(unique(gene_weights$Factor4$feature), fromType = "ENSEMBL", toType = "ENTREZID", OrgDb = "org.Hs.eg.db")
-entrez_search |> count(ENSEMBL) |> count(n)
 
 weight_density <- gene_weights$Factor4 |>
     filter(ctype %in% my_views) |>
     ggplot(aes(x = value, color = ctype)) +
     geom_density()
-
 ggsave(weight_density, filename = here(plot_dir, "weight_density.png"))
-    
 
-gene_weights_GO <- gene_weights$Factor4 |>
-    left_join(entrez_search, by = c("feature" = "ENSEMBL"), relationship = "many-to-many") |>
-    mutate(abs_value = abs(value),
-           weight_pos = value > 0,
-           datatype = ifelse(grepl("^v", ctype), "Visium", "snRNA-seq")) |>
-    filter(ctype %in% my_views) |>
-    group_by(ctype,weight_pos) |>
-    arrange(-abs_value) |>
-    mutate(rank = row_number(),
-           GO_group = ifelse(rank <= 50, 
-                         ifelse(weight_pos, 
-                                paste0(gsub("\\.", "", ctype), "_F4+"), 
-                                paste0(gsub("\\.", "", ctype), "_F4-")),
-                                "None")
-    ) |>
-    ungroup()
+signature_count_plot <- signature_counts |>
+    filter(Factor == "Factor4", ctype %in% my_views) |>
+    pivot_longer(c(positive, negative), names_to = "direction", values_to = "n_genes") |>
+    ggplot(aes(x = ctype, y = n_genes, fill = direction)) +
+    geom_col(position = "dodge") +
+    theme_bw() +
+    labs(x = "View", y = "Signature genes",
+         title = paste0("Factor4: |weight z-score| > ", opt$z_cutoff)) +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+ggsave(signature_count_plot,
+       filename = here(plot_dir, sprintf("MOFA_signature_counts_%s.pdf", opt$datatype)),
+       width = 8, height = 5)
 
-gene_weights_GO |> count(GO_group)
+## Each view needs its own background because preprocessing retains different
+## genes per view. ENSEMBL keys avoid one-to-many Entrez joins changing selection.
+## BH correction is within each direction/view/ontology, not across all tests.
+ont_list <- set_names(c("CC", "BP", "MF"))
+go_result <- map(set_names(my_views), function(this_view) {
+    gene_list <- signature_sets$Factor4[[this_view]]
+    universe <- signature_universes$Factor4[[this_view]]
+    stopifnot(!is.null(gene_list), !is.null(universe))
+    gene_list <- gene_list[lengths(gene_list) > 0L]
+    map(ont_list, function(ontology) {
+        if (!length(gene_list)) return(NULL)
+        result <- compareCluster(
+            gene_list, fun = "enrichGO", OrgDb = org.Hs.eg.db,
+            keyType = "ENSEMBL", universe = universe, ont = ontology,
+            pAdjustMethod = "BH", pvalueCutoff = 0.05, readable = TRUE
+        )
+        if (is.null(result) || nrow(result@compareClusterResult) == 0L) return(NULL)
+        result
+    })
+})
 
-universe <- unique(gene_weights_GO$ENTREZID)
-length(universe)
+## New names distinguish these view-specific z-score results from legacy top-50 GO.
+saveRDS(go_result, here(data_dir, sprintf("MOFA_GO_zscore_result_%s.rds", opt$datatype)))
+compare_clus <- imap_dfr(go_result, function(view_results, this_view) {
+    imap_dfr(view_results, function(result, ontology) {
+        if (is.null(result)) return(tibble())
+        as_tibble(result@compareClusterResult) |>
+            mutate(Factor = "Factor4", ctype = this_view, ONTOLOGY = ontology,
+                   z_cutoff = opt$z_cutoff)
+    })
+})
+if (nrow(compare_clus) == 0L) {
+    compare_clus <- tibble(Cluster = character(), ID = character(), Description = character(),
+                          p.adjust = double(), Factor = character(), ctype = character(),
+                          ONTOLOGY = character(), z_cutoff = double())
+}
+write_csv(compare_clus, here(data_dir, sprintf("MOFA_GO_zscore_table_%s.csv", opt$datatype)))
 
-ont_list <- c("CC","BP","MF")
-names(ont_list) <- ont_list
-
-## run GO
-go_result <- map(ont_list, ~compareCluster(ENTREZID ~ GO_group,
-                                           data = gene_weights_GO |> filter(GO_group != "None"), 
-                                           OrgDb = org.Hs.eg.db,
-                                           fun = enrichGO,
-                                           universe = universe,
-                                           ont = .x, ##ALL,CC,BP,MF
-                                           pAdjustMethod = "BH",
-                                           pvalueCutoff = 0.05,
-                                           # qvalueCutoff = 0.05,
-                                           readable = TRUE))
-
-saveRDS(go_result, file = here(data_dir, sprintf("MOFA_GO_result_%s.rds", opt$datatype)))
-
-## convert to table
-compare_clus <- map2_dfr(go_result, names(go_result), ~.x@compareClusterResult |> mutate(ONTOLOGY = .y))
-
-compare_clus |> count(ONTOLOGY, GO_group)
-compare_clus |> filter(Count >=5)|> count(ONTOLOGY, GO_group)
-
-## dotplots
-pdf(file = here(plot_dir, sprintf("MOFA_GO_dotplot_%s.pdf", opt$datatype)), width = 10, height = 10)
-walk2(go_result, names(go_result), 
-      ~print(
-          dotplot(.x, 
-                  x = "GO_group", 
-                  showCategory = 5, 
-                  label_format = 60)  +
-              ggtitle(paste("GO Enrichment:", .y)) +
-              theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 0.5))
-      )
-)
+pdf(here(plot_dir, sprintf("MOFA_GO_zscore_dotplot_%s.pdf", opt$datatype)), width = 8, height = 8)
+if (nrow(compare_clus) == 0L) {
+    grid.newpage()
+    grid.text("No GO terms passed the enrichment cutoffs.")
+} else {
+    iwalk(go_result, function(view_results, this_view) {
+        iwalk(view_results, function(result, ontology) {
+            if (!is.null(result)) {
+                print(dotplot(result, showCategory = 5, label_format = 60) +
+                      ggtitle(paste("Factor4 GO:", this_view, ontology,
+                                    paste0("(|z| > ", opt$z_cutoff, ")"))))
+            }
+        })
+    })
+}
 dev.off()
 
 
