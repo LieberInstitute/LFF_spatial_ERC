@@ -134,7 +134,7 @@ map(gene_weights, ~.x |> group_by(ctype) |> slice_max(value))
 summary(gene_weights$Factor4$value)
 
 if(opt$datatype == "sn_broad"){
-    my_views <- c("Oligo","WM")
+    my_views <- c("Oligo", "Micro","vWMpv")
 } else if(opt$datatype == "sn_fine"){
     my_views <- c("Oligo.3", "Oligo.4", "Oligo.5", "Excit.L2_5.RELN", "vWMd", "vWMpv")
 }
