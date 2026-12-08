@@ -1,10 +1,5 @@
-Primary: 11 signatures x two ERC directions; BH correction across all 22 tests.
-Ramirez2025 Table S17 only: OL APOE4/4 versus APOE3/3; positive avg_log2FC = higher in APOE4/4.
-Ramirez2025 source adjusted P < 0.05 and abs(log2FC) > log2(1.25): 1,410 up and 243 down, matching workbook highlighting and published OL total.
-Ramirez2025 background is the intersection of mapped S17-tested genes and ERC-tested genes; source nonsignificant rows are retained.
-Ramirez2025 uses the same unambiguous human-symbol mapping as other symbol-based sets; duplicate mapped genes collapse, conflicting significant directions excluded from sets only.
-Ramirez2025 S17 duplicate MARCH2 rows are nonsignificant; S18/S19 Excel-converted gene names do not affect this S17-only analysis.
-Ramirez2025 compares donor-derived E4/4 versus E3/3 OLs, unlike the ERC E4+ versus E2+ carrier contrast; DOI: 10.1002/alz.70593.
+Ramirez2025 is temporarily excluded pending discussion with colleagues; previous standalone audit files are historical outputs.
+Primary: 9 signatures x two ERC directions; BH correction across all 18 tests.
 Allan2025 KO: differentiated oligodendrocytes, combined guides; deposited log2FC signs reversed to KO/control and checked against normalized counts.
 Allan2025 KO sets: source padj < 0.05 and abs(log2FC) > 0.5, with up/down tested separately; binding-gene set retained.
 Allan2025 KO background: reciprocal-mapped ERC-tested genes with finite source KO padj and log2FC (including nonsignificant genes).
@@ -20,7 +15,7 @@ Mapping: babelgene 22.9 bundled HCOP; support >= 3; unique reciprocal highest-su
 This is a reciprocal-best mapping policy, not certified Ensembl one-to-one orthology.
 Older mouse symbols absent from HCOP are resolved via unambiguous org.Mm.eg.db alias-to-Entrez mappings.
 Mapping docs: https://igordot.github.io/babelgene/reference/orthologs.html
-Mouse background: ERC-tested genes with an accepted reciprocal match; Ramirez2025: shared S17/ERC-tested genes; other human sets: all ERC-tested genes.
+Mouse background: ERC-tested genes with an accepted reciprocal match; human sets: all ERC-tested genes.
 Small signatures have limited power. Gene correlation/expression-related selection can affect Fisher enrichment.
 These are descriptive cross-study program overlaps, not causal validation or subtype equivalence.
 One-sided Fisher enrichment uses the shared DE_gene_set_enrichment helper; BH correction is applied here.
