@@ -17,7 +17,7 @@ spe <- qs2::qs_read("spe_xenium_app.qs2")
 # spe <- qs2::qs_read(here::here("spe_xenium_app.qs2"))
 
 ## k09 pseudobulk +modeling data
-spe_pb <- readRDS("spe_xenium_pseudobulk-SpX.rds")
+spe_pb <- readRDS("spe_xenium_pseudobulk-xSpD.rds")
 colnames(rowData(spe_pb))[1:2] <- c('gene_id', "gene_name")
 rowData(spe_pb)$gene_search <- paste0(rowData(spe)$gene_name, "; ", rowData(spe)$gene_id)
 
@@ -25,11 +25,11 @@ rowData(spe_pb)$gene_search <- paste0(rowData(spe)$gene_name, "; ", rowData(spe)
 
 
 ## define spatialLIBD column
-spe_pb$spatialLIBD <- spe_pb$SpX
+spe_pb$spatialLIBD <- spe_pb$xSpD
 
 # here::here("processed-data","05_spe_correct_cluster","20_model_pseudobulk_anno","spe_pseudobulk-SpD.rds")
 
-modeling_results <- readRDS("xenium_modeling_results-SpX.rds")
+modeling_results <- readRDS("xenium_modeling_results-xSpD.rds")
 
 sig_genes <-
     spatialLIBD::sig_genes_extract_all(
@@ -46,7 +46,7 @@ colnames(colData(spe)) <- vars <- gsub("X10x", "10x", vars)
 # metadata(spe)$SpD_colors
 
 spe_discrete_vars = c(
-    "SpX",
+    "xSpD",
     "ManualAnnotation",
     "spot_class",
     "first_type",
@@ -70,7 +70,7 @@ spatialLIBD::run_app(
         "cell_area",
         "nucleus_area"
     ),
-    default_cluster = "SpX",
+    default_cluster = "xSpD",
     docs_path = "www",
     datatype = "Xenium"
 )
