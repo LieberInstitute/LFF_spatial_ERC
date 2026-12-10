@@ -38,6 +38,16 @@ stopifnot(!is.null(names(vSpD_colors)), !anyDuplicated(names(vSpD_colors)),
 spe$vSpD_colors <- vSpD_colors[as.character(spe$vSpD)]
 stopifnot(!anyNA(spe$vSpD_colors))
 
+## Nuclei per spot from segmentation (16_nuclear_counts); keys are barcode_VNum
+nuc_counts <- do.call(rbind, lapply(
+    list.files(here("processed-data", "16_nuclear_counts"), pattern = "[.]csv[.]gz$", full.names = TRUE),
+    function(f) read.csv(gzfile(f))
+))
+spot_key <- paste0(sub("_Br[0-9]+$", "", colnames(spe)), "_", spe$VNum)
+stopifnot(all(spot_key %in% nuc_counts$key))
+spe$cell_count <- nuc_counts$num_nuclei_within[match(spot_key, nuc_counts$key)]
+stopifnot(!anyNA(spe$cell_count))
+
 ## Complete spot-level annotations before writing the prepared dataset.
 rowData(spe)$gene_search <- paste0(rowData(spe)$gene_name, "; ", rowData(spe)$gene_id)
 
