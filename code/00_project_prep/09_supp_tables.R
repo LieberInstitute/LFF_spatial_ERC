@@ -15,8 +15,40 @@ supp_tables <- list()
 supp_tables_big <- list()
 
 #### Table S1 Donor demographics. ####
-supp_tables$TableS01 <- read.csv(here("processed-data", "00_project_prep", "05_pathology", "sample_taupathy.csv"))
+supp_tables$TableS01 <- read.csv(
+    here("processed-data", "00_project_prep", "05_pathology", "sample_taupathy.csv")
+) |>
+    dplyr::mutate(Note = "")
 
+br1289_corrected <- supp_tables$TableS01 |>
+    dplyr::filter(BrNum == "Br1289") |>
+    dplyr::mutate(
+        APOE = "E3/E4",
+        APOE_carrier = "E4+",
+        Ancestry = "AA",
+        Sex = "F",
+        Age = 17.27,
+        Diagnosis = "Control",
+        Note = paste(
+            "Case-list error: Br1289 was sampled instead of Br1285",
+            "and initially assigned Br1285's demographics.",
+            "Demographics corrected here; included in initial clustering",
+            "but excluded from downstream statistical analyses."
+        )
+    )
+
+stopifnot(nrow(br1289_corrected) == 1L)
+
+supp_tables$TableS01 <- supp_tables$TableS01 |>
+    dplyr::filter(BrNum != "Br1289") |>
+    tibble::add_row(br1289_corrected)
+
+supp_tables$TableS01 |> filter(BrNum == "Br1289") 
+
+## write a central csv file for easy access
+write_csv(supp_tables$TableS01, file = here("processed-data", "LFF_ERC_donor_info.csv"))
+
+# Br1289 according to previous LIBD demographic info was supposed to be a female donor, AA ancestry, 17.27 age at time of death, "control" diagnosis E3/E4, E4+ carrier.
 
 #### Table S2 SRT sample information ####
 
@@ -84,6 +116,9 @@ rm(SpD_markers)
 #### Table S4 SpD Differential Proportions ####
 
 supp_tables$TableS04 <- read.csv(here("processed-data", "05_spe_correct_cluster", "26_crumblr_SpD", "SpD_diff_prop_tree_test_APOE_carrier.csv"))
+
+#### Table S5 Xenium probe table ####
+"ERC_Xenium_ALL_probes_summary.xlsx"
 
 #### Table S5 snRNA-seq sample information ####
 sn_sample_qc <-read.csv(here("processed-data", "04_snRNA-seq", "02_droplet_QC", "erc_sn_sample_QC_summary.csv"))
@@ -158,6 +193,7 @@ supp_tables$TableS08 <- map_dfr(c("APOE_carrier", "Sex", "Age"),
 
 #### Table S9, 11, 13 differential expression results. ####
 datatypes <- c("Visium", "sn_broad", "sn_fine")
+# datatypes <- c("Visium", "sn_broad", "sn_fine", "Xenium_cell_type_anno")
     
 DEG_carrier <- map(datatypes, ~readRDS(here("processed-data", "13_compile_DGE", "01_compile_DGE", .x, sprintf("DGE_results_carrier_%s.Rds", .x))) |> 
                        dplyr::select(1:20) |>
@@ -169,7 +205,8 @@ DEG_ancestry <- map(datatypes, ~readRDS(here("processed-data", "13_compile_DGE",
                         dplyr::rename_with(~gsub("vlmf", "ancestry", .))
                     )
 
-DEG_Sex <- map(datatypes, ~readRDS(here("processed-data", "13_compile_DGE", "09_compile_DGE_Sex", .x, sprintf("DGE_results_Sex_%s.Rds", .x))) |> 
+## no xenium validation data for Xenium
+DEG_Sex <- map(c("Visium", "sn_broad", "sn_fine"), ~readRDS(here("processed-data", "13_compile_DGE", "09_compile_DGE_Sex", .x, sprintf("DGE_results_Sex_%s.Rds", .x))) |> 
                    dplyr::select(1:20) |>
                    dplyr::rename_with(~gsub("vlmf", "sex", .))
                )
