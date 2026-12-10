@@ -96,7 +96,7 @@ spe
 #     spatialCoords names(2) : pxl_col_in_fullres pxl_row_in_fullres
 # imgData names(4): sample_id image_id data scaleFactor
 
-saveRDS(spe, here("code", "07_spatialLIBD_app", "spe_ERC_app.rds")) # overwrite old data but reddant file
+# saveRDS(spe, here("code", "07_spatialLIBD_app", "spe_ERC_app.rds")) # overwrite old data but reddant file
 # qs2::qs_save(spe, file = here("code", "07_spatialLIBD_app", "spe_ERC_app.qs2"))
 
 #### Extract sig genes #####
