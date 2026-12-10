@@ -161,6 +161,9 @@ and the [Lieber Institute for Brain Development](https://www.libd.org/).
 
 ## Main Data
 
+### Central donor info
+`processed-data/LFF_ERC_donor_info.csv`
+
 ### snRNA-seq
 
 **SingleCellExperiment** 
