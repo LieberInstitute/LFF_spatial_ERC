@@ -31,15 +31,18 @@ Visium quality-control explorer using spatialLIBD.
 Final annotated Visium explorer using spatialLIBD.
 
 - App: `code/07_spatialLIBD_app/app.R`
-- Data preparation: `code/07_spatialLIBD_app/01_prep_data.R`
+- Data preparation: `code/07_spatialLIBD_app/01_prep_data.R` (previous workflow: `code/07_spatialLIBD_app/01_prep_data_old.R`)
 - Documentation/assets: `code/07_spatialLIBD_app/www/`
+- Legacy loader: `code/07_spatialLIBD_app/app_old.R`
 
 | Input | Relative path |
 | --- | --- |
-| Annotated SpatialExperiment | `code/07_spatialLIBD_app/spe_ERC_app.qs2` |
-| Spatial-domain pseudobulk object | `code/07_spatialLIBD_app/spe_pseudobulk-SpD.qs2` |
-| Spatial-domain modeling results | `code/07_spatialLIBD_app/modeling-results-SpD.qs2` |
-| Significant-gene table | `code/07_spatialLIBD_app/sig_genes_SpD.qs2` |
+| Prepared disk-backed SpatialExperiment (deploy the whole directory) | `code/07_spatialLIBD_app/spe_ERC_app-vSpD/` |
+| Spatial-domain pseudobulk object (symlink) | `code/07_spatialLIBD_app/spe_pseudobulk-SpD.rds` |
+| Spatial-domain modeling results (symlink) | `code/07_spatialLIBD_app/modeling-results-SpD.rds` |
+| Significant-gene table (symlink) | `code/07_spatialLIBD_app/sig_genes_SpD.rds` |
+
+The pseudobulk object is read from the upstream file and uses the `vSpD` column (`default_cluster = "vSpD"`). `app.R` adds `vSpD_colors` to it from the prepared SpatialExperiment so the enrichment and registration plots use the SpD palette. The prepared dataset is created by `prepare_app_inputs()` and does not contain modeling data. The three symlinks point into `processed-data/05_spe_correct_cluster/20_model_pseudobulk_anno/`; the significant-gene file is written there by the prep script.
 
 ## LFF_ERC_Xenium
 
@@ -59,7 +62,8 @@ The Xenium app calculates its significant-gene table at startup from the pseudob
 
 ## Export and deployment notes
 
-- The iSEE and final Visium prep scripts must be rerun on the cluster to generate the newly added qs2 exports before using the updated apps.
+- The iSEE prep script must be rerun on the cluster to generate the newly added qs2 exports before using the updated app. The final Visium prep script must be rerun to create `spe_ERC_app-vSpD/`; it no longer writes modeling qs2 files.
+- The final Visium app relies on symlinks in its app directory. Confirm that the deployment step follows them (see `deploy.R`) before publishing.
 - Existing RDS and HDF5 exports are retained where already produced, but the tables list only the formats currently loaded by each app.
 - QC Visium and Xenium retain the mixed input formats shown above; they were not converted as part of the iSEE/final Visium qs2 update.
 - Paths were checked against the app and preparation scripts. Large data files were not loaded or regenerated.
