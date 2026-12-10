@@ -51,6 +51,8 @@ imgData(spe) <- imgData(spe)[
 message(Sys.time(), " - Prepare disk-backed QC app dataset")
 spatialLIBD::prepare_app_inputs(spe, output_dir = app_inputs_dir)
 
+# slurmjobs::job_single('01_prep_data', create_shell = TRUE, memory = '25G', command = "Rscript 01_prep_data.R")
+
 ## Reproducibility information
 print("Reproducibility information:")
 Sys.time()
