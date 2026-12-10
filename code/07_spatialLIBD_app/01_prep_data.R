@@ -89,15 +89,18 @@ sig_genes <- sig_genes_extract_all(
 
 saveRDS(sig_genes, file = here("processed-data", "05_spe_correct_cluster", "20_model_pseudobulk_anno", "sig_genes_SpD.rds"))
 
-## Modeling data is passed to run_app() separately, so export it for app.R
-qs2::qs_save(spe_pb, file = file.path(app_dir, "spe_pseudobulk-vSpD.qs2"))
-qs2::qs_save(modeling_results, file = file.path(app_dir, "modeling-results-vSpD.qs2"))
-qs2::qs_save(sig_genes, file = file.path(app_dir, "sig_genes_vSpD.qs2"))
 
 ## Prepare once on the cluster, not during app startup.
 ## Deploy this entire directory; do not rename its individual backing files.
 message(Sys.time(), " - Prepare disk-backed vSpD app dataset")
 spatialLIBD::prepare_app_inputs(spe, output_dir = app_inputs_dir)
+
+## Modeling data is passed to run_app() separately via links in app_dir.
+## file.exists() follows symlinks and is FALSE for broken links.
+message("Check modling file links")
+app_links <- file.path(app_dir, c("spe_pseudobulk-SpD.rds", "modeling-results-SpD.rds", "sig_genes_SpD.rds"))
+stopifnot(all(file.exists(app_links)))
+
 
 ## Reproducibility information
 print("Reproducibility information:")
