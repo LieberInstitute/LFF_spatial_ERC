@@ -14,6 +14,11 @@ erc_dataset <- open_app_dataset(path = "spe_ERC_app-vSpD/")
 
 ## Modeling data is not part of the prepared dataset; pass it to run_app()
 spe_pb <- readRDS("spe_pseudobulk-SpD.rds")
+
+## Enrichment and registration plots take colors from a <group>_colors column in spe_pb
+vSpD_palette <- unique(SummarizedExperiment::colData(erc_dataset$spe)[, c("vSpD", "vSpD_colors")])
+spe_pb$vSpD_colors <- vSpD_palette$vSpD_colors[match(as.character(spe_pb$vSpD), as.character(vSpD_palette$vSpD))]
+stopifnot(!anyNA(spe_pb$vSpD_colors))
 modeling_results <- readRDS("modeling-results-SpD.rds")
 sig_genes <- readRDS("sig_genes_SpD.rds")
 
@@ -27,9 +32,6 @@ discrete_vars = c(
     "scran_low_lib_size_edge",
     "qc_anno",
     "scran_qc_anno",
-    "ss_qc_anno",
-    "qc_anno_all",
-    "local_outliers",
     sprintf("BayesSpace_SVGm_k%02d", 2:28)
 )
 
