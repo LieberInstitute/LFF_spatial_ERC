@@ -8,12 +8,12 @@ options("golem.app.prod" = TRUE)
 ## You need this to enable shinyapps to install Bioconductor packages
 options(repos = BiocManager::repositories())
 
-spe <- readRDS("spe_raw.rds")
-
+#### load data ####
+## Prepared disk-backed SPE from 01_prep_data.R; deploy the whole directory
+qc_dataset <- open_app_dataset(path = "spe_raw_app/")
 
 ## Quickly explore the data
-vars <- colnames(colData(spe))
-colnames(colData(spe)) <- vars <- gsub("X10x", "10x", vars)
+vars <- colnames(colData(qc_dataset$spe))
 
 spe_discrete_vars = c(
     "ManualAnnotation",
@@ -29,11 +29,10 @@ spe_discrete_vars = c(
     "local_outliers"
 )
 
-
 spe_discrete_vars <- spe_discrete_vars[spe_discrete_vars %in% vars]
 
 spatialLIBD::run_app(
-    spe = spe,
+    dataset = qc_dataset,
     sce_layer = NULL,
     modeling_results = NULL,
     sig_genes = NULL,

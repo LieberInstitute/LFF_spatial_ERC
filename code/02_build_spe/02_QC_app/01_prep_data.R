@@ -1,45 +1,59 @@
+## Prepare QC Visium app inputs for spatialLIBD::prepare_app_inputs().
 
 library("spatialLIBD")
+library("dplyr")
 library("here")
+library("sessioninfo")
 
-## local data
-spe <- readRDS(here("processed-data", "spe_objects", "spe_raw.rds"))
-# lobstr::obj_size(spe)
-# 5.60 GB
-
-
-qc_file = here("processed-data", "05_QC_anno", "spe_qc_anno_clean.csv")
-if(file.exists(qc_file)){
-    qc_anno_clean <- read.csv(qc_file)
-    pd <- as.data.frame(colData(spe))
-    
-    pd <- pd |>
-        left_join(qc_anno_clean |> select(qc_anno, key = spot_name)) |>
-        mutate(qc_anno = factor(ifelse(is.na(qc_anno) & in_tissue, "None", qc_anno)),
-               scran_qc_anno = factor(ifelse(as.logical(scran_discard), paste0("scran-", qc_anno), as.character(qc_anno)))
-        )
-    
-    spe$qc_anno <- pd$qc_anno
-    spe$scran_qc_anno <- pd$scran_qc_anno
+## Preparation requires the new spatialLIBD dataset API and BPCells.
+if (!"prepare_app_inputs" %in% getNamespaceExports("spatialLIBD")) {
+    stop("Install a spatialLIBD version providing prepare_app_inputs() before running this script.")
+}
+if (!requireNamespace("BPCells", quietly = TRUE) ||
+    utils::packageVersion("BPCells") < "0.3.1") {
+    stop("App preparation requires BPCells >= 0.3.1.")
+}
+app_dir <- here("code", "02_build_spe", "02_QC_app")
+app_inputs_dir <- file.path(app_dir, "spe_raw_app")
+if (file.exists(app_inputs_dir)) {
+    stop("Prepared dataset already exists: ", app_inputs_dir,
+         ". Choose a new output directory or archive the previous dataset before rerunning.")
 }
 
-## keep 10x UMAP
-reducedDimNames(spe)
-# [1] "10x_pca"  "10x_tsne" "10x_umap"
+#### Load the data ####
+spe_file <- here("processed-data", "02_build_spe", "spe_raw.rds")
+if (!file.exists(spe_file)) {
+    stop("Raw SpatialExperiment not found: ", spe_file)
+}
+spe <- readRDS(spe_file)
 
-# reducedDims(spe)$`10x_tsne` <- NULL
-# reducedDims(spe)$`10x_pca` <- NULL
+## Match the names used by the app
+colnames(colData(spe)) <- gsub("X10x", "10x", colnames(colData(spe)))
 
+#### Add QC annotations ####
+qc_file <- here("processed-data", "02_build_spe", "05_QC_spe", "spe_qc_anno_clean.csv")
+stopifnot(file.exists(qc_file))
+qc_anno_clean <- read.csv(qc_file)
+pd <- as.data.frame(colData(spe)) |>
+    left_join(qc_anno_clean |> select(qc_anno, key = spot_name)) |>
+    mutate(qc_anno = factor(ifelse(is.na(qc_anno) & in_tissue, "None", qc_anno)),
+           scran_qc_anno = factor(ifelse(as.logical(scran_discard), paste0("scran-", qc_anno), as.character(qc_anno))))
 
-## Drop images we don't really use in the app
+spe$qc_anno <- pd$qc_anno
+spe$scran_qc_anno <- pd$scran_qc_anno
+
+## Drop images the app does not use
 imgData(spe) <- imgData(spe)[
     !imgData(spe)$image_id %in% c("hires", "detected", "aligned"),
 ]
 
-## remove out_tissue spots?
-# spe <- spe[, spe$in_tissue]
+## Prepare once, not during app startup. Deploy the whole directory.
+message(Sys.time(), " - Prepare disk-backed QC app dataset")
+spatialLIBD::prepare_app_inputs(spe, output_dir = app_inputs_dir)
 
-lobstr::obj_size(spe)
-# 2.79 GB
-
-saveRDS(spe, here("code", "02_build_spe", "02_QC_app", "spe_raw.rds"))
+## Reproducibility information
+print("Reproducibility information:")
+Sys.time()
+proc.time()
+options(width = 120)
+sessioninfo::session_info()
