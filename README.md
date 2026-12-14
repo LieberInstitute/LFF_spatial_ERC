@@ -102,8 +102,7 @@ Data and code for this project are available on [Github](https://github.com/Lieb
 Organization of code, data, and plots follows our team's [project template](https://github.com/LieberInstitute/template_project).
 
 Raw data generated as a part of this study have been deposited on the Gene 
-Expression Omnibus (GEO) with accession numbers GSE307990 [(SRT data)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE307990) 
-and GSE308007 [(snRNA-seq data)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GGSE308007).
+Expression Omnibus (GEO) with accession numbers GSE307990 [(SRT data)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE307990), GSE308007 [(snRNA-seq data)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GGSE308007), and GSE342985[(Xenium)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE342985).
 
 Processed data files (R objects) used to make the interactive apps (logcounts only) 
 can be found on our [Globus Endpoints](https://research.libd.org/globus/jhpce_LFF_ERC/index.html) under the 
